@@ -1,6 +1,6 @@
 # FitDich – Anforderungsspezifikation
 
-Version: 0.2 (konsolidierter Stand; offene Punkte siehe Abschnitt 7)
+Version: 0.3 (konsolidierter Stand; offene Punkte siehe Abschnitt 7)
 Stand: 02.12.2026
 
 ## 1. Produktziel
@@ -23,11 +23,11 @@ Die folgenden Anforderungen sind interne Projektziele. Konkrete fachliche Regeln
 | F06 | Übungsbibliothek | Ein begrenzter, kuratierter Übungsbestand für das Fitnessstudio kann angezeigt und nach Muskelgruppe gefiltert werden. |
 | F07 | Übungsaustausch | Eine Planübung kann durch eine andere Übung derselben nominalen Äquivalenzgruppe ersetzt werden. Die Auswahl schließt die Ausgangsübung aus; ohne Alternative erscheint ein Hinweis. |
 | F08 | Wissensvermittlung | Der generierte Plan erklärt die tatsächlich angewandten Regeln zu Split, Volumen, Trainingsparametern und Übungsauswahl bzw. Austausch. |
-| F09 | Pläne speichern und laden | Ein Plan kann über das Backend gespeichert und später wieder geladen werden. Austauschänderungen bleiben bei expliziter Speicherung erhalten. |
-| F10 | Wöchentliche AMRAP-Challenge | Ein fester Pool rotiert automatisch nach Kalenderwochen. In derselben Woche wird bei identischem Pool dieselbe Challenge angezeigt; nach dem letzten Eintrag beginnt die Rotation erneut. |
-| F11 | AMRAP-Score | Nutzer geben vollständige Runden und zusätzliche Wiederholungen ein. Der Score entspricht der Gesamtzahl der Wiederholungen; ungültige Werte werden abgewiesen. |
-| F12 | Ergebnis teilen | Challenge-Kennung, Bedingungen und Score können als Text kopiert werden, damit Nutzer vergleichbare Ergebnisse privat teilen können. |
-| F13 | AMRAP-Ergebnisse speichern | Ergebnisse können einer konkreten Challenge und Kalenderwoche zugeordnet gespeichert werden. Ob und wie eine lokale Ergebnisübersicht angeboten wird, ist noch abzustimmen. |
+| F09 | Pläne speichern und laden | Mehrere Pläne können lokal über das Backend gespeichert und später wieder geladen werden (Architekturvorschlag). Austauschänderungen bleiben bei expliziter Speicherung erhalten; bereits gespeicherte Parameter werden nicht automatisch durch neue Regeln ersetzt. |
+| F10 | Wöchentliche AMRAP-Challenge | Ein fester Pool von voraussichtlich vier Challenges rotiert automatisch nach Kalenderwochen. Jede Challenge besteht aus 3–5 unterschiedlichen Bodyweight-Übungen mit festgelegten Wiederholungen, Reihenfolge und Zeitspanne. In derselben Woche wird bei identischem Pool dieselbe Challenge angezeigt; nach dem letzten Eintrag beginnt die Rotation erneut. |
+| F11 | AMRAP-Score | Nutzer geben ausschließlich vollständige Runden als nichtnegative Ganzzahl ein. Die Rundenzahl ist der Score; angebrochene Runden werden nicht berücksichtigt. Ungültige Werte werden abgewiesen. |
+| F12 | Ergebnis teilen | Challenge-Kennung, Bedingungen, Wochenkennung und Rundenzahl können als Text kopiert werden, damit Nutzer vergleichbare Ergebnisse privat teilen können. |
+| F13 | AMRAP-Ergebnisse speichern | Ergebnisse können einer konkreten Challenge und Kalenderwoche zugeordnet gespeichert werden. Eine lokale Ergebnishistorie je Challenge ist vorgesehen (Architekturvorschlag); mehrere Versuche zulassen, keine öffentliche Rangliste. |
 | F14 | Externe API | Eine fachlich sinnvolle externe Schnittstelle ergänzt die Anwendung. Anbieter und Anwendungsfall sind offen. Ein Ausfall darf die Plangenerierung nicht verhindern. |
 
 ## 3. Geschäftsregeln
@@ -37,9 +37,9 @@ Die folgenden Anforderungen sind interne Projektziele. Konkrete fachliche Regeln
 - G03: Das Trainingsziel bestimmt Sätze, Wiederholungsbereich und Satzpausen gemäß TRAINING_RULES.md (zunächst drei Arbeitssätze je Übung für alle Ziele).
 - G04: Trainingsdauer ist optional und zurückgestellt. Schablonen bestimmen Anzahl und Reihenfolge der Kategorien; je Kategorie eine fest definierte Standardübung.
 - G05: Übungen werden über nominale Äquivalenzgruppen klassifiziert. Gruppenkennungen müssen eindeutig sein; die konkrete Klassifikation folgt dem fachlichen Regelwerk.
-- G06: FitDich berücksichtigt ausschließlich Training im Fitnessstudio.
+- G06: Der Trainingsplaner berücksichtigt ausschließlich Gym-Training. AMRAP verwendet gesonderte Bodyweight-Übungen. Die gemeinsame Übungstabelle unterscheidet GYM und AMRAP; Muskelgruppe ist als eigenes Attribut für den GYM-Filter vorgesehen. AMRAP benötigt keine Äquivalenzgruppe.
 - G07: Challenge-Scores sind nur bei vergleichbaren Workout-Bedingungen sinnvoll vergleichbar. Die Anwendung verifiziert keine tatsächlich erbrachten Leistungen.
-- G08: Vorgeschlagene Wochenregel: Montag 00:00 Uhr, Zeitzone Europe/Berlin; eine feste Referenzwoche und stabile Pool-Reihenfolge bestimmen die Rotation. Diese Details sind noch abzustimmen.
+- G08: Wochenregel: Montag 00:00 Uhr, Zeitzone Europe/Berlin. Eine feste Referenzwoche (Vorschlag: 30.11.2026) und stabile Pool-Reihenfolge bestimmen die Rotation. Konkreter Pool folgt.
 
 Die konkreten Regeln zu Split, Volumen, Trainingsparametern, Übungsauswahl, Kategorien und Begründungen sind in TRAINING_RULES.md definiert. Diese Datei ist die maßgebliche fachliche Referenz für den Generator.
 
@@ -75,10 +75,10 @@ Keine Homegym-Planung, keine Benutzerauthentifizierung, keine Freundesverwaltung
 
 1. Trainingsregelwerk konsolidiert (TRAINING_RULES.md); Referenzfälle und konkrete Übungsbeschreibungen bei Umsetzung prüfen bzw. ergänzen.
 2. Optionale Trainingsdauer zurückgestellt.
-3. AMRAP-Pool, Workout-Bedingungen, feste Reihenfolge und Referenzwoche; Wochenwechsel und Umgang mit Ergebnissen vergangener Wochen.
-4. Speicherumfang für Trainingspläne und AMRAP-Ergebnisse ohne Nutzerkonten.
+3. Konkrete AMRAP-Übungen, Namen, Dauer, Wiederholungen und Pool-Reihenfolge folgen vom Nutzer. Referenzwoche ist ein Architekturvorschlag.
+4. Speicherumfang: mehrere Pläne und lokale AMRAP-Historie als Architekturvorschlag in SYSTEM.md.
 5. Sinnvoller Anwendungsfall und Anbieter der externen API.
-6. Detailliertes Datenmodell, API-Verträge und SYSTEM.md ausarbeiten.
+6. Detailliertes Datenmodell und API-Entwurf in SYSTEM.md v0.1; bei Implementierung prüfen.
 7. Klärung, wie der Prüfungsrechner auf das Repository zugreifen kann.
 
 ## 8. Quellen und Prüfungsabgleich
