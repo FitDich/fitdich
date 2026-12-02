@@ -1,0 +1,20 @@
+{
+  "name": "fitdich",
+  "version": "0.1.0",
+  "description": "Gym training planner and AMRAP challenges",
+  "scripts": {},
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.1"
+  }
+}
