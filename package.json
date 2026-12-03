@@ -6,7 +6,8 @@
     "dev": "concurrently --kill-others \"npm run dev:frontend\" \"npm run dev:backend\"",
     "dev:frontend": "vite",
     "dev:backend": "node --watch backend/server.js",
-    "build": "vite build"
+    "build": "vite build",
+    "test": "node --test"
   },
   "type": "module",
   "private": true,
