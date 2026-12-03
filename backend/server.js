@@ -1,4 +1,5 @@
 import express from "express";
+import { findAllGymExercises } from "./repositories/exerciseRepository.js";
 
 const app = express();
 const PORT = 3000;
@@ -10,6 +11,21 @@ app.get("/api/health", (req, res) => {
         status: "ok",
         application: "FitDich"
     });
+});
+
+// Übungskatalog abrufen
+app.get("/api/exercises", (req, res) => {
+    try {
+        const exercises = findAllGymExercises();
+
+        res.status(200).json(exercises);
+    } catch (error) {
+        console.error(error);
+
+        res.status(500).json({
+            message: "Übungen konnten nicht geladen werden."
+        });
+    }
 });
 
 // Server starten
