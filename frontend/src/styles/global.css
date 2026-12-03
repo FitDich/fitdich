@@ -1,0 +1,164 @@
+/* Allgemeine Gestaltung */
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f5f6f7;
+    color: #222222;
+}
+
+/* Navigation */
+
+.navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+
+    padding: 1rem 2rem;
+    background-color: #1c2520;
+}
+
+.navigation a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.navigation-brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.navigation-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.navigation-links a:hover,
+.navigation-links a.active {
+    color: #90d9a5;
+}
+
+/* Allgemeiner Seiteninhalt */
+
+.app-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    box-sizing: border-box;
+}
+
+/* Landing Page */
+
+.home-hero {
+    padding: 4rem 1rem;
+    text-align: center;
+}
+
+.home-hero h1 {
+    margin: 0;
+    font-size: 3.5rem;
+    color: #23734d;
+}
+
+.home-hero h2 {
+    font-size: 1.75rem;
+}
+
+.home-hero p {
+    max-width: 650px;
+    margin: 1.5rem auto;
+    line-height: 1.6;
+}
+
+.primary-button {
+    display: inline-block;
+    padding: 1rem 1.5rem;
+
+    background-color: #23734d;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+
+    border-radius: 6px;
+}
+
+.primary-button:hover {
+    background-color: #185c3c;
+}
+
+/* Funktionsübersicht */
+
+.home-features {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.feature-card {
+    padding: 1.5rem;
+    background-color: #ffffff;
+
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+}
+
+.feature-card h2 {
+    margin-top: 0;
+}
+
+.feature-card p {
+    line-height: 1.6;
+}
+
+.feature-card a {
+    color: #23734d;
+    font-weight: bold;
+}
+
+/* Bedienungsanleitung */
+
+.home-information {
+    margin-top: 3rem;
+}
+
+.home-information li {
+    margin-bottom: 0.75rem;
+}
+
+.home-information p {
+    line-height: 1.6;
+}
+
+/* Mobile Darstellung */
+
+@media (max-width: 768px) {
+    .navigation {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+        padding: 1rem;
+    }
+
+    .navigation-links {
+        gap: 1rem;
+    }
+
+    .app-content {
+        padding: 1rem;
+    }
+
+    .home-hero {
+        padding: 2rem 0;
+    }
+
+    .home-hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .home-features {
+        grid-template-columns: 1fr;
+    }
+}
