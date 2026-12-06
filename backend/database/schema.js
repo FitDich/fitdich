@@ -1,5 +1,33 @@
-export function createFeatureTables(db) {
+export function createSchema(db) {
     db.exec(`
+        CREATE TABLE IF NOT EXISTS exercises (
+            id INTEGER PRIMARY KEY,
+            name TEXT NOT NULL CHECK (length(trim(name)) > 0),
+            category TEXT NOT NULL CHECK (category IN ('GYM', 'AMRAP')),
+            muscle_group TEXT,
+            equivalence_group TEXT,
+            is_default INTEGER NOT NULL DEFAULT 0 CHECK (is_default IN (0, 1)),
+            description TEXT,
+
+            CHECK (
+                (
+                    category = 'GYM'
+                    AND muscle_group IS NOT NULL
+                    AND equivalence_group IS NOT NULL
+                )
+                OR
+                (
+                    category = 'AMRAP'
+                    AND equivalence_group IS NULL
+                    AND is_default = 0
+                )
+            )
+        );
+
+        CREATE UNIQUE INDEX IF NOT EXISTS unique_default_exercise
+        ON exercises (equivalence_group)
+        WHERE category = 'GYM' AND is_default = 1;
+
         CREATE TABLE IF NOT EXISTS training_plans (
             id INTEGER PRIMARY KEY, level TEXT NOT NULL CHECK(level IN ('BEGINNER','INTERMEDIATE','ATHLETE')), goal TEXT NOT NULL CHECK(goal IN ('HYPERTROPHY','STRENGTH','ENDURANCE')),
             days_per_week INTEGER NOT NULL CHECK(days_per_week BETWEEN 2 AND 6),

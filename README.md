@@ -4,7 +4,7 @@ FitDich ist eine lokal nutzbare SPA für regelbasierte Gym-Trainingsplanung und 
 
 ## Voraussetzungen
 
-Node.js 24 (gemeinsame Projektversion), npm, Git. Die Datenbank wird über `node:sqlite` automatisch initialisiert. Die Anwendung benötigt im Entwicklungsbetrieb die freien Ports 5173 und 3000.
+Node.js 24 (npm wird mitinstalliert), Git für den Clone und ein Browser. Installationsquelle: https://nodejs.org/en/download. Prüfen mit `node -v` und `npm -v`. Ein Schreibrecht im Projektordner ist erforderlich. Die Datenbank wird über `node:sqlite` automatisch initialisiert. Die Anwendung benötigt im Entwicklungsbetrieb die freien Ports 5173 und 3000.
 
 ## Installation und Start
 
@@ -27,7 +27,7 @@ npm start
 
 Vor `npm start` den Entwicklungsserver mit Ctrl+C beenden. Im Produktionsbetrieb ist die Anwendung unter http://127.0.0.1:3000 erreichbar; Express liefert den gebauten SPA-Code einschließlich direkter Routen wie `/planner` aus. Ein Build ist vor dem ersten Produktionsstart notwendig. Zum Beenden Ctrl+C.
 
-`npm test` enthält 24 Generator-, 11 Service-/SQLite- und 3 HTTP-Integrationstests (38 Tests erwartet). Die Tests benutzen eigene temporäre Datenbanken. Nach Entfernung der externen API wurden 35 Tests ohne externe npm-Abhängigkeiten erfolgreich ausgeführt; die HTTP-Tests, der Build und der Browser müssen nach Installation lokal abgenommen werden (siehe PROGRESS.md).
+`npm test` enthält 24 Generator-, 12 Service-/SQLite- und 3 HTTP-Integrationstests (39 Tests erwartet). Die Tests benutzen eigene temporäre Datenbanken. Nach dem Refactoring wurden 36 Tests ohne externe npm-Abhängigkeiten erfolgreich ausgeführt; die HTTP-Tests, der Build und der Browser müssen nach Installation lokal abgenommen werden (siehe PROGRESS.md).
 
 ## Funktionen
 

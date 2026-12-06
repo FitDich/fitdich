@@ -2,9 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 import {
-    generateTrainingPlan,
-    ValidationError
+    generateTrainingPlan
 } from "../backend/services/trainingPlanService.js";
+import { ValidationError } from "../backend/services/errors.js";
 
 const groups = [
     "Brust_1", "Brust_2", "Brust_3",

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import ExerciseCard from "../components/ExerciseCard.jsx";
+import { getExercises } from "../services/exerciseApi.js";
 import "./ExercisesPage.css";
 
 export default function ExercisesPage() {
@@ -12,15 +13,7 @@ export default function ExercisesPage() {
 
         async function loadExercises() {
             try {
-                const response = await fetch("/api/exercises", {
-                    signal: controller.signal
-                });
-
-                if (!response.ok) {
-                    throw new Error(`HTTP ${response.status}`);
-                }
-
-                const data = await response.json();
+                const data = await getExercises(controller.signal);
 
                 setExercises(data);
                 setStatus("ready");

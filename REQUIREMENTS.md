@@ -78,7 +78,7 @@ Keine Homegym-Planung, keine Benutzerauthentifizierung, keine Freundesverwaltung
 3. AMRAP-Pool vom Nutzer bestätigt; Bedingungen in SYSTEM.md und seedChallenges.js.
 4. Mehrere lokale Pläne und AMRAP-Historie je aktueller Challenge implementiert; Browserabnahme offen.
 5. Externe API bewusst aus dem Produktumfang entfernt; Bonusziel entfällt.
-6. Datenmodell und API in SYSTEM.md v0.2; vollständige HTTP- und Browserabnahme offen.
+6. Datenmodell und API in SYSTEM.md v0.4; vollständige HTTP- und Browserabnahme offen.
 7. Klärung, wie der Prüfungsrechner auf das Repository zugreifen kann.
 
 ## 8. Quellen und Prüfungsabgleich

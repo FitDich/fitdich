@@ -1,8 +1,8 @@
 # FitDich – Systemarchitektur
 
-Version 0.3 – Implementierungskandidat, 06.12.2026
+Version 0.4 – Implementierungskandidat, 06.12.2026
 
-Verbindliche Produkt- und Trainingsregeln: REQUIREMENTS.md (v0.4), TRAINING_RULES.md (v1.0). Dieses Dokument konkretisiert sie technisch. Die beschriebenen Kernverträge sind im Quellcode umgesetzt. Die vollständige HTTP-, Browser- und Build-Abnahme ist offen; siehe PROGRESS.md.
+Verbindliche Produkt- und Trainingsregeln: REQUIREMENTS.md (v0.5), TRAINING_RULES.md (v1.0). Dieses Dokument konkretisiert sie technisch. Die beschriebenen Kernverträge sind im Quellcode umgesetzt. Die vollständige HTTP-, Browser- und Build-Abnahme ist offen; siehe PROGRESS.md.
 
 ## 1. Technologie und Laufzeit
 
@@ -213,7 +213,7 @@ Routen: `/` (Landing), `/planner` (Formular, generierter Plan, Erklärungen), `/
 
 Cindy ist ein CrossFit-Benchmark, die anderen drei sind eigene abgestimmte Varianten. Kein Zusatzgewicht, keine Kettlebell Swings. IDs 35–42 für AMRAP. Der Wochenwechsel erfolgt Montag 00:00 Europe/Berlin; Score = vollständige Runden.
 
-Umsetzung: `database.js` initialisiert `schema.js`, `seedExercises.js`, `exerciseDescriptions.js` und `seedChallenges.js`. Repositories kapseln SQL; `planPersistenceService.js` prüft die Austauschgruppen beim Speichern und Aktualisieren. `challengeService.js` berechnet die Rotation mit lokalen Kalenderdaten. `server.js` stellt alle API-Routen und den SPA-Fallback bereit. `EditableTrainingPlan.jsx` kapselt Übungstausch und Speicherung für Planner und PlansPage; die API-Schicht liegt in `frontend/src/services/`. Die Historie zeigt die Ergebnisse aller gespeicherten Wochen der aktuell angezeigten Challenge. Eine Auswahl anderer Challenge-Historien außerhalb ihrer Rotationswoche ist nicht umgesetzt.
+Umsetzung: `database.js` initialisiert `schema.js` (alle sieben Tabellen), `seedExercises.js` (inklusive Beschreibungen mit stabilen IDs) und `seedChallenges.js`. Repositories kapseln SQL; `transaction.js` kapselt synchrone Transaktionen; `errors.js` enthält die gemeinsamen Fehlertypen. `planPersistenceService.js` ergänzt die Kennzahlen bei gespeicherten Plänen und prüft die Austauschgruppen beim Speichern und Aktualisieren. `challengeService.js` berechnet die Rotation mit lokalen Kalenderdaten. `server.js` stellt alle API-Routen und den SPA-Fallback bereit. `EditableTrainingPlan.jsx` kapselt Übungstausch und Speicherung für Planner und PlansPage; die API-Schicht liegt in `frontend/src/services/` (gemeinsamer HTTP-Client `api.js`, fachspezifische Module für Übungen, Trainingspläne und Challenges). Die Historie zeigt die Ergebnisse aller gespeicherten Wochen der aktuell angezeigten Challenge. Eine Auswahl anderer Challenge-Historien außerhalb ihrer Rotationswoche ist nicht umgesetzt.
 
 Die externe Artikelsuche wurde auf Nutzerentscheidung entfernt; interne REST-API und lokale Übungsbeschreibungen bleiben bestehen.
 

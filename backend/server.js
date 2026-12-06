@@ -2,11 +2,11 @@ import express from 'express';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { findAllGymExercises, findAlternatives } from './repositories/exerciseRepository.js';
-import { generateTrainingPlan, ValidationError } from './services/trainingPlanService.js';
+import { generateTrainingPlan } from './services/trainingPlanService.js';
 import { listPlans } from './repositories/trainingPlanRepository.js';
 import { createPlan, requirePlan, changePlan } from './services/planPersistenceService.js';
 import { currentChallenge, challengeResults, recordResult } from './services/challengeService.js';
-import { HttpError, parseId } from './services/errors.js';
+import { HttpError, ValidationError, parseId } from './services/errors.js';
 
 export const app = express();
 app.use(express.json());
