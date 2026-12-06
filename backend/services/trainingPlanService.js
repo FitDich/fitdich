@@ -5,12 +5,7 @@ import {
     EXERCISE_TEMPLATES
 } from "./trainingRules.js";
 
-export class ValidationError extends Error {
-    constructor(message) {
-        super(message);
-        this.name = "ValidationError";
-    }
-}
+import { ValidationError } from "./errors.js";
 
 export function validateInput(input) {
     if (!input || typeof input !== "object") {

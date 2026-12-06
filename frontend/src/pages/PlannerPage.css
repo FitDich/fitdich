@@ -37,11 +37,16 @@
 .swap-control p { white-space: normal; }
 .saved-plans { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr)); gap: 1rem; }
 .challenge-form label { display: block; margin: 1rem 0; }
+
+.challenge-form > .planner-submit {
+    display: block;
+    margin-left: auto;
+}
+
 .challenge-form input { padding: .5rem; font: inherit; width: min(100%,12rem); box-sizing: border-box; }
-.planner-panel textarea { width: 100%; box-sizing: border-box; font: inherit; }
 .challenge-result { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; justify-content: space-between; padding: .75rem 0; border-top: 1px solid var(--border); }
 
 /* Zurückhaltende Akzente für Bedienelemente und Kennzahlen */
 .planner-metrics dd { color: var(--accent-warm); }
 .secondary-button:hover:not(:disabled) { background: var(--surface-alt); }
-.challenge-form input, .planner-panel textarea { padding: .65rem; }
+.challenge-form input { padding: .65rem; }
