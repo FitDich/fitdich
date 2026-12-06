@@ -1,8 +1,8 @@
 # FitDich – Systemarchitektur
 
-Version 0.1 – Entwurf zur Umsetzung, 02.12.2026
+Version 0.2 – Implementierungskandidat, 06.12.2026
 
-Verbindliche Produkt- und Trainingsregeln: REQUIREMENTS.md (v0.3), TRAINING_RULES.md (v1.0). Dieses Dokument konkretisiert sie technisch. Die nachfolgenden Datenbank- und API-Details sind Architekturvorschläge, noch nicht implementiert oder getestet. Entscheidungen können bei der Implementierung angepasst werden, sofern Anforderungen und Tests konsistent bleiben.
+Verbindliche Produkt- und Trainingsregeln: REQUIREMENTS.md (v0.4), TRAINING_RULES.md (v1.0). Dieses Dokument konkretisiert sie technisch. Die beschriebenen Kernverträge sind im Quellcode umgesetzt. Die vollständige HTTP-, Browser- und Build-Abnahme ist offen; siehe PROGRESS.md.
 
 ## 1. Technologie und Laufzeit
 
@@ -122,7 +122,7 @@ UNIQUE(training_day_id, position). Parameter werden bewusst je Planeintrag als S
 | duration_seconds | INTEGER | > 0 |
 | rotation_order | INTEGER | UNIQUE, >= 1 |
 
-Fester Pool von voraussichtlich vier Challenges. Inhalt folgt noch vom Nutzer. Keine Gültigkeitsdatumsfelder pro Challenge nötig. Nach Aufnahme von Ergebnissen Challenge-Bedingungen und Reihenfolge nicht stillschweigend ändern; bei späterer Änderung neue Challenge-ID erwägen.
+Fester Pool von vier abgestimmten Challenges (siehe Abschnitt 9). Keine Gültigkeitsdatumsfelder pro Challenge nötig. Nach Aufnahme von Ergebnissen Challenge-Bedingungen und Reihenfolge nicht stillschweigend ändern; bei späterer Änderung neue Challenge-ID erwägen.
 
 ### challenge_exercises
 
@@ -159,20 +159,21 @@ Score = rounds. Kein extra_reps, kein separates score-Feld, kein user_id. Mehrer
 
 - ExerciseService: GYM-Katalog, Muskelgruppenfilter (Frontend darf die kleine Liste lokal filtern), Alternativen derselben Äquivalenzgruppe ohne Ausgangsübung. Kein Austausch für AMRAP.
 - TrainingPlanService: TRAINING_RULES.md anwenden. 15 gültige Level/Tage/Ziel-Kombinationen; Standardübung pro Kategorie; feste Reihenfolge; drei Sätze je Übung. Erklärungstexte passend zu den tatsächlich angewandten Regeln. Generierung zunächst ohne Persistenz. Keine Dauerberechnung in erster Version.
-- ChallengeService: Pool nach rotation_order sortieren; Montag 00:00 in Europe/Berlin als Wechsel. Referenzmontag 2026-11-30 (Vorschlag). Zahl der seitdem vergangenen Kalenderwochen aus lokalen Kalenderdaten bestimmen, nicht aus 7*24 Stunden tatsächlicher Zeit (Sommerzeit). Index = elapsedWeeks % pool.length; bei negativen Werten normalisieren. Leerer Pool: definierter Fehler/Leerzustand. Beim Teilen Name, Dauer, Workout-Kennung/Bedingungen, Wochenbeginn, vollständige Runden ausgeben.
-- Externe API: noch offen; muss fachlich sinnvoll sein und darf Kernfunktionen nicht blockieren. Keine Schlüssel im Frontend oder Repository.
+- ChallengeService: Pool nach rotation_order sortieren; Montag 00:00 in Europe/Berlin als Wechsel. Referenzmontag 2026-11-30. Zahl der seitdem vergangenen Kalenderwochen aus lokalen Kalenderdaten bestimmen, nicht aus 7*24 Stunden tatsächlicher Zeit (Sommerzeit). Index = elapsedWeeks % pool.length; bei negativen Werten normalisieren. Leerer Pool: definierter Fehler/Leerzustand. Beim Teilen Name, Dauer, Workout-Kennung/Bedingungen, Wochenbeginn, vollständige Runden ausgeben.
+- Externe API: MediaWiki OpenSearch für weiterführende Wikipedia-Artikel zu Gym-Übungen; auf Benutzeraktion, fünf Sekunden Timeout, keine Schlüssel, unabhängig von der Kernfunktion.
 
-## 5. REST-API (vorgeschlagener Vertrag)
+## 5. REST-API (implementierter Vertrag)
 
 | Methode und Pfad | Eingabe | Erfolg |
 |---|---|---|
 | GET /api/exercises | optional keine; GYM-Liste | 200, Exercise[] |
 | GET /api/exercises/:id/alternatives | GYM-Übungs-ID | 200, Exercise[] (auch leer) |
+| GET /api/exercises/:id/info | GYM-Übungs-ID | 200, Array aus title und url (Wikipedia) |
 | POST /api/plans/generate | level, daysPerWeek, goal | 200, Planentwurf |
 | POST /api/plans | level, daysPerWeek, goal, optional substitutions | 201, gespeicherter Plan |
 | GET /api/plans | – | 200, Planübersicht |
 | GET /api/plans/:id | – | 200, Plan mit Tagen, Übungen, Erklärungen |
-| PUT /api/plans/:id | vollständige Liste gewählter Übungs-IDs je gespeichertem Planeintrag | 200, aktualisierter Plan |
+| PUT /api/plans/:id | JSON-Objekt `exercises`: vollständiges Array aus `id` (Planeintrag) und `exerciseId` | 200, aktualisierter Plan |
 | GET /api/challenges/current | – | 200, Challenge mit weekStart und geordneten Übungen |
 | POST /api/challenges/:id/results | weekStart, rounds | 201, gespeichertes Ergebnis |
 | GET /api/challenges/:id/results | – | 200, lokale Historie dieser Challenge |
@@ -193,11 +194,28 @@ Routen: `/` (Landing), `/planner` (Formular, generierter Plan, Erklärungen), `/
 - AMRAP: Wochenwechsel, Jahreswechsel, Sommerzeit, Rotation Woche 4 -> 1 bei vier Challenges, ungültige Rundenzahlen und falsche Woche, leere Liste.
 - Persistenz/API: frische temporäre DB, Seed wiederholbar, Pläne speichern/laden/austauschen, Ergebnisse speichern/laden, ungültige IDs und Eingaben.
 - Manuell: Landing, Routing ohne Neuladen, responsiv, Filter, Formular, Plan, Austausch, Erklärung, Challenge, Fehlerzustände und externe API wenn vorhanden.
-- Prüfung: frischer Clone, `npm install`, `npm run dev`, `npm run build`; Zugriff auf privates Repository und notwendige Node-Version vorher klären. Keine Tests oder Implementierung sind durch dieses Dokument bereits nachgewiesen.
+- Prüfung: frischer Clone, `npm install`, `npm run dev`, `npm run build`; Zugriff auf privates Repository und notwendige Node-Version vorher klären. 36 Generator-/Service-/SQLite-Tests im Reviewpaket ausgeführt und bestanden. Drei zusätzliche HTTP-Tests sind enthalten und lokal mit installierten npm-Paketen auszuführen.
 
 ## 8. Quellen und Abgrenzung
 
 - Export Portfolio Prüfung.pdf S. 4: erlaubte Technologien/Pakete; S. 6–7: Mindestanforderungen und Start; S. 10: Code Walkthrough; S. 13: Datenbankbonus, API und Validierung.
 - Webengineering.pdf S. 89, 95, 98: Dokumentation, bewusste Stackwahl, KISS; S. 397–402: Node.js; S. 476 ff.: JS-Objekte; S. 638–645: DOM-Events; S. 652–655: HTTP-Client/Server. Express, Vite, node:sqlite, Schichtenarchitektur und konkretes Schema sind ergänzende Entwurfsentscheidungen, nicht vom Dozenten vorgeschrieben.
 - TRAINING_RULES.md und Anforderungen v0.3, abgestimmte Projektskizze und AMRAP-Entscheidungen im Konzeptionschat.
-- Noch offen: externe API, konkrete AMRAP-Seed-Daten, optionale Dauerberechnung, Detailgestaltung, tatsächliche Implementierung und Abnahme. Keine Bewertungspunkte garantiert.
+- Noch offen: Live-Test der externen API, vollständige HTTP-/Browser-/Build-Abnahme, Detailgestaltung und optionale Dauerberechnung. Keine Bewertungspunkte garantiert.
+
+## 9. Abgestimmte Challenge-Daten und tatsächliche Umsetzung
+
+| ID | Name | Minuten | Reihenfolge und Wiederholungen |
+|---|---|---:|---|
+| 1 | Cindy | 20 | 5 Klimmzüge, 10 Liegestütze, 15 Kniebeugen |
+| 2 | Full Body Burn | 15 | 5 Burpees, 10 Liegestütze, 10 Sit-ups, 15 Kniebeugen |
+| 3 | Explosive Power | 12 | 5 Burpees, 10 Jump Squats, 10 Ausfallschritte (5 je Bein), 15 Sit-ups |
+| 4 | Core & Conditioning | 15 | 10 Liegestütze, 15 Sit-ups, 20 Mountain Climbers (10 je Seite) |
+
+Cindy ist ein CrossFit-Benchmark, die anderen drei sind eigene abgestimmte Varianten. Kein Zusatzgewicht, keine Kettlebell Swings. IDs 35–42 für AMRAP. Der Wochenwechsel erfolgt Montag 00:00 Europe/Berlin; Score = vollständige Runden.
+
+Umsetzung: `database.js` initialisiert `schema.js`, `seedExercises.js`, `exerciseDescriptions.js` und `seedChallenges.js`. Repositories kapseln SQL; `planPersistenceService.js` prüft die Austauschgruppen beim Speichern und Aktualisieren. `challengeService.js` berechnet die Rotation mit lokalen Kalenderdaten. `server.js` stellt alle API-Routen und den SPA-Fallback bereit. `EditableTrainingPlan.jsx` kapselt Übungstausch und Speicherung für Planner und PlansPage; die API-Schicht liegt in `frontend/src/services/`. Die Historie zeigt die Ergebnisse aller gespeicherten Wochen der aktuell angezeigten Challenge. Eine Auswahl anderer Challenge-Historien außerhalb ihrer Rotationswoche ist nicht umgesetzt.
+
+`GET /api/exercises/:id/info` nutzt die MediaWiki OpenSearch API: https://www.mediawiki.org/wiki/API:Opensearch . Die Ergebnisse sind weiterführende Links, keine fachliche Autorität für den Generator.
+
+`FITDICH_DB_PATH` kann für Tests eine alternative Datenbankdatei oder `:memory:` angeben. Ohne diese Variable bleibt der bestehende lokale SQLite-Pfad unverändert. Kein Austausch von Nutzerdaten beim Seed.

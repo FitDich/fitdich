@@ -1,5 +1,8 @@
 import { DatabaseSync } from "node:sqlite";
 import { mkdirSync } from "node:fs";
+import { seedExerciseDescriptions } from "./exerciseDescriptions.js";
+import { createFeatureTables } from "./schema.js";
+import { seedChallenges } from "./seedChallenges.js";
 import { seedExercises } from "./seedExercises.js";
 
 // Datenbankverzeichnis erstellen
@@ -10,7 +13,7 @@ mkdirSync(dataDirectory, { recursive: true });
 // Datenbank öffnen oder erstellen
 const databasePath = new URL("fitdich.sqlite", dataDirectory);
 
-export const db = new DatabaseSync(databasePath);
+export const db = new DatabaseSync(process.env.FITDICH_DB_PATH || databasePath);
 
 // Fremdschlüsselprüfung aktivieren
 db.exec("PRAGMA foreign_keys = ON");
@@ -48,3 +51,6 @@ db.exec(`
 `);
 
 seedExercises(db);
+seedExerciseDescriptions(db);
+createFeatureTables(db);
+seedChallenges(db);

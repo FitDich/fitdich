@@ -20,3 +20,12 @@ export function findAllGymExercises() {
         isDefault: exercise.isDefault === 1
     }));
 }
+export function findGymExercise(id) {
+    return findAllGymExercises().find(exercise => exercise.id === id);
+}
+export function findAlternatives(id) {
+    const exercises = findAllGymExercises();
+    const current = exercises.find(exercise => exercise.id === id);
+    if (!current) return null;
+    return exercises.filter(exercise => exercise.id !== id && exercise.equivalenceGroup === current.equivalenceGroup);
+}

@@ -47,7 +47,7 @@ export default function ExercisesPage() {
     );
 
     return (
-        <main className="exercises-page">
+        <section className="exercises-page">
             <h1>Übungsbibliothek</h1>
 
             <p>
@@ -104,6 +104,6 @@ export default function ExercisesPage() {
                     </div>
                 </>
             )}
-        </main>
+        </section>
     );
 }
