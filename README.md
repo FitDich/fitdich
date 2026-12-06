@@ -27,14 +27,14 @@ npm start
 
 Vor `npm start` den Entwicklungsserver mit Ctrl+C beenden. Im Produktionsbetrieb ist die Anwendung unter http://127.0.0.1:3000 erreichbar; Express liefert den gebauten SPA-Code einschließlich direkter Routen wie `/planner` aus. Ein Build ist vor dem ersten Produktionsstart notwendig. Zum Beenden Ctrl+C.
 
-`npm test` enthält 24 Generator-, 12 Service-/SQLite- und 3 HTTP-Integrationstests (39 Tests erwartet). Die Tests benutzen eigene temporäre Datenbanken. Im Reviewpaket wurden 36 Tests ohne externe npm-Abhängigkeiten erfolgreich ausgeführt; die HTTP-Tests, der Build und der Browser müssen nach Installation lokal abgenommen werden (siehe PROGRESS.md).
+`npm test` enthält 24 Generator-, 11 Service-/SQLite- und 3 HTTP-Integrationstests (38 Tests erwartet). Die Tests benutzen eigene temporäre Datenbanken. Nach Entfernung der externen API wurden 35 Tests ohne externe npm-Abhängigkeiten erfolgreich ausgeführt; die HTTP-Tests, der Build und der Browser müssen nach Installation lokal abgenommen werden (siehe PROGRESS.md).
 
 ## Funktionen
 
 - **Trainingsplanung:** Fitnesslevel, zulässige Trainingstage und Trainingsziel wählen, Plan erstellen. Anzeige von Trainingstagen, Ruhetagen, Übungen, Satz-/Wiederholungs-/Pausenparametern und Erklärungen.
 - **Übungsaustausch:** Alternativen derselben Äquivalenzgruppe auswählen. Satzanzahl, Wiederholungen, Pausen und Position bleiben gleich. Speichern übernimmt Änderungen dauerhaft.
 - **Meine Trainingspläne:** Mehrere Pläne laden, ändern und erneut speichern.
-- **Übungsbibliothek:** 34 Gym-Übungen nach Muskelgruppe filtern; optionale Wikipedia-Artikelsuche (MediaWiki OpenSearch API, Internet nötig, kein Schlüssel). Diese Ergebnisse beeinflussen den Generator nicht. Dokumentation der API: https://www.mediawiki.org/wiki/API:Opensearch .
+- **Übungsbibliothek:** 34 Gym-Übungen mit lokalen Beschreibungen nach Muskelgruppe filtern. Keine externe Artikelsuche.
 - **AMRAP:** Cindy (20 Minuten), Full Body Burn (15), Explosive Power (12), Core & Conditioning (15). Automatische Rotation ab Montag 30.11.2026, jeweils Montag 00:00 Uhr Europe/Berlin. Nur vollständige Runden erfassen. Mehrere Versuche und Historie je aktuell angezeigter Challenge; privates Teilen als Text. Cindy ist ein CrossFit-Benchmark, die übrigen Workouts sind FitDich-Varianten.
 
 ## Daten und Architektur
@@ -72,7 +72,7 @@ React sendet HTTP/JSON-Anfragen an Express; die Geschäftslogik liegt im Backend
 2. Anfänger/2/Hypertrophie: Montag und Freitag, 16 Übungseinträge, 48 Sätze, 480–576 Wiederholungen. Bei Levelwechsel darf alter Plan nicht angezeigt werden.
 3. Bankdrücken gegen Brustpresse tauschen, speichern, laden, gegen Kurzhantel-Bankdrücken tauschen und erneut speichern. Reload und Backend-Neustart: Plan bleibt erhalten. Hyperextensions: keine Alternative.
 4. Challenge: gültiges Ergebnis (auch 0), negative/gebrochene Rundenzahl ablehnen, zwei Versuche speichern, Text kopieren. Rotation ist automatisiert getestet.
-5. Übungsbibliothek: Wikipedia-Artikel suchen, ggf. Ausfallmeldung prüfen; Planner bleibt funktionsfähig.
+5. Übungsbibliothek: Filter und lokale Übungsbeschreibungen prüfen. Keine externen Artikellinks.
 6. `npm test` und `npm run build` erfolgreich? Produktionsstart und frischen Clone prüfen. Erst dann final abnehmen.
 
 FitDich ist eine vereinfachte studentische Prüfungsanwendung, keine individuelle gesundheitliche Beratung. Keine öffentliche Rangliste, keine Konten, keine Trainingsdauerberechnung. Die Prüfungsbewertung wird nicht garantiert.

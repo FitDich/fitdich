@@ -17,7 +17,6 @@ const {generateTrainingPlan,ValidationError} = await import('../backend/services
 const {createPlan,requirePlan,changePlan} = await import('../backend/services/planPersistenceService.js');
 const {listPlans} = await import('../backend/repositories/trainingPlanRepository.js');
 const {currentChallenge,getWeekStart,rotationIndex,recordResult,challengeResults} = await import('../backend/services/challengeService.js');
-const {searchExerciseInfo} = await import('../backend/services/exerciseInfoService.js');
 after(() => {db.close();rmSync(dir,{recursive:true,force:true});});
 const input = {level:'BEGINNER',daysPerWeek:2,goal:'HYPERTROPHY'};
 const fullEntries = plan => plan.days.flatMap(d => d.exercises.map(e => ({id:e.id,exerciseId:e.exerciseId})));
@@ -108,13 +107,4 @@ test('Scores speichern: mehrere Versuche, null Runden, ungültige Werte und alte
     for (const rounds of [-1,1.5,'3',null,Number.MAX_SAFE_INTEGER+1]) assert.throws(()=>recordResult(1,{weekStart:'2026-11-30',rounds},now),{status:400});
     assert.throws(()=>recordResult(1,{weekStart:'2026-11-23',rounds:3},now),{status:409});
     assert.throws(()=>recordResult(2,{weekStart:'2026-11-30',rounds:3},now),{status:409});
-});
-test('Optionale Wikipedia-API: Antwort und externer Ausfall (simuliert)', async () => {
-    const result=await searchExerciseInfo('Kniebeuge',async url=>{
-        assert.equal(url.hostname,'de.wikipedia.org');assert.equal(url.searchParams.get('search'),'Kniebeuge');
-        return {ok:true,json:async()=>['Kniebeuge',['Kniebeuge'],[''],['https://de.wikipedia.org/wiki/Kniebeuge']]};
-    });
-    assert.deepEqual(result,[{title:'Kniebeuge',url:'https://de.wikipedia.org/wiki/Kniebeuge'}]);
-    await assert.rejects(searchExerciseInfo('Kniebeuge',async()=>{throw new Error('offline');}),{status:503});
-    assert.equal(generateTrainingPlan(input,findAllGymExercises()).metrics.totalSets,48);
 });

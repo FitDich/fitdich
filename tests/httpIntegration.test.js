@@ -18,6 +18,7 @@ async function request(path,method='GET',body) {
 const input={level:'BEGINNER',daysPerWeek:2,goal:'HYPERTROPHY'};
 test('HTTP: Gym-Katalog, Generator und Validierung',async()=>{
     assert.equal((await request('/api/exercises')).data.length,34);
+    assert.equal((await request('/api/exercises/1/info')).status,404);
     const plan=await request('/api/plans/generate','POST',input);assert.equal(plan.status,200);assert.equal(plan.data.metrics.totalSets,48);
     assert.equal((await request('/api/plans/generate','POST',{...input,daysPerWeek:3})).status,400);
     const malformed=await fetch(base+'/api/plans/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:'{'});assert.equal(malformed.status,400);assert.equal(typeof (await malformed.json()).message,'string');

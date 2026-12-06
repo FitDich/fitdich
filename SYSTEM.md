@@ -1,6 +1,6 @@
 # FitDich – Systemarchitektur
 
-Version 0.2 – Implementierungskandidat, 06.12.2026
+Version 0.3 – Implementierungskandidat, 06.12.2026
 
 Verbindliche Produkt- und Trainingsregeln: REQUIREMENTS.md (v0.4), TRAINING_RULES.md (v1.0). Dieses Dokument konkretisiert sie technisch. Die beschriebenen Kernverträge sind im Quellcode umgesetzt. Die vollständige HTTP-, Browser- und Build-Abnahme ist offen; siehe PROGRESS.md.
 
@@ -160,7 +160,7 @@ Score = rounds. Kein extra_reps, kein separates score-Feld, kein user_id. Mehrer
 - ExerciseService: GYM-Katalog, Muskelgruppenfilter (Frontend darf die kleine Liste lokal filtern), Alternativen derselben Äquivalenzgruppe ohne Ausgangsübung. Kein Austausch für AMRAP.
 - TrainingPlanService: TRAINING_RULES.md anwenden. 15 gültige Level/Tage/Ziel-Kombinationen; Standardübung pro Kategorie; feste Reihenfolge; drei Sätze je Übung. Erklärungstexte passend zu den tatsächlich angewandten Regeln. Generierung zunächst ohne Persistenz. Keine Dauerberechnung in erster Version.
 - ChallengeService: Pool nach rotation_order sortieren; Montag 00:00 in Europe/Berlin als Wechsel. Referenzmontag 2026-11-30. Zahl der seitdem vergangenen Kalenderwochen aus lokalen Kalenderdaten bestimmen, nicht aus 7*24 Stunden tatsächlicher Zeit (Sommerzeit). Index = elapsedWeeks % pool.length; bei negativen Werten normalisieren. Leerer Pool: definierter Fehler/Leerzustand. Beim Teilen Name, Dauer, Workout-Kennung/Bedingungen, Wochenbeginn, vollständige Runden ausgeben.
-- Externe API: MediaWiki OpenSearch für weiterführende Wikipedia-Artikel zu Gym-Übungen; auf Benutzeraktion, fünf Sekunden Timeout, keine Schlüssel, unabhängig von der Kernfunktion.
+- Externe API entfällt (F14); Übungsbeschreibungen stammen aus lokalen Stammdaten.
 
 ## 5. REST-API (implementierter Vertrag)
 
@@ -168,7 +168,6 @@ Score = rounds. Kein extra_reps, kein separates score-Feld, kein user_id. Mehrer
 |---|---|---|
 | GET /api/exercises | optional keine; GYM-Liste | 200, Exercise[] |
 | GET /api/exercises/:id/alternatives | GYM-Übungs-ID | 200, Exercise[] (auch leer) |
-| GET /api/exercises/:id/info | GYM-Übungs-ID | 200, Array aus title und url (Wikipedia) |
 | POST /api/plans/generate | level, daysPerWeek, goal | 200, Planentwurf |
 | POST /api/plans | level, daysPerWeek, goal, optional substitutions | 201, gespeicherter Plan |
 | GET /api/plans | – | 200, Planübersicht |
@@ -193,15 +192,15 @@ Routen: `/` (Landing), `/planner` (Formular, generierter Plan, Erklärungen), `/
 - Logiktests: 15 gültige Eingabekombinationen, ungültige Level/Tage/Ziele, Standardübungen (auch Core_1), Reihenfolge, Sollwerte TRAINING_RULES.md, keine AMRAP-Übungen im Plan, zulässige und unzulässige Alternativen, fehlende Alternativen.
 - AMRAP: Wochenwechsel, Jahreswechsel, Sommerzeit, Rotation Woche 4 -> 1 bei vier Challenges, ungültige Rundenzahlen und falsche Woche, leere Liste.
 - Persistenz/API: frische temporäre DB, Seed wiederholbar, Pläne speichern/laden/austauschen, Ergebnisse speichern/laden, ungültige IDs und Eingaben.
-- Manuell: Landing, Routing ohne Neuladen, responsiv, Filter, Formular, Plan, Austausch, Erklärung, Challenge, Fehlerzustände und externe API wenn vorhanden.
-- Prüfung: frischer Clone, `npm install`, `npm run dev`, `npm run build`; Zugriff auf privates Repository und notwendige Node-Version vorher klären. 36 Generator-/Service-/SQLite-Tests im Reviewpaket ausgeführt und bestanden. Drei zusätzliche HTTP-Tests sind enthalten und lokal mit installierten npm-Paketen auszuführen.
+- Manuell: Landing, Routing ohne Neuladen, responsiv, Filter, Formular, Plan, Austausch, Erklärung, Challenge, Fehlerzustände.
+- Prüfung: frischer Clone, `npm install`, `npm run dev`, `npm run build`; Zugriff auf privates Repository und notwendige Node-Version vorher klären. 35 Generator-/Service-/SQLite-Tests nach Entfernung der externen API ausgeführt und bestanden. Drei zusätzliche HTTP-Tests sind enthalten und lokal mit installierten npm-Paketen auszuführen.
 
 ## 8. Quellen und Abgrenzung
 
 - Export Portfolio Prüfung.pdf S. 4: erlaubte Technologien/Pakete; S. 6–7: Mindestanforderungen und Start; S. 10: Code Walkthrough; S. 13: Datenbankbonus, API und Validierung.
 - Webengineering.pdf S. 89, 95, 98: Dokumentation, bewusste Stackwahl, KISS; S. 397–402: Node.js; S. 476 ff.: JS-Objekte; S. 638–645: DOM-Events; S. 652–655: HTTP-Client/Server. Express, Vite, node:sqlite, Schichtenarchitektur und konkretes Schema sind ergänzende Entwurfsentscheidungen, nicht vom Dozenten vorgeschrieben.
 - TRAINING_RULES.md und Anforderungen v0.3, abgestimmte Projektskizze und AMRAP-Entscheidungen im Konzeptionschat.
-- Noch offen: Live-Test der externen API, vollständige HTTP-/Browser-/Build-Abnahme, Detailgestaltung und optionale Dauerberechnung. Keine Bewertungspunkte garantiert.
+- Noch offen: vollständige HTTP-/Browser-/Build-Abnahme, Detailgestaltung und optionale Dauerberechnung. Keine Bewertungspunkte garantiert.
 
 ## 9. Abgestimmte Challenge-Daten und tatsächliche Umsetzung
 
@@ -216,6 +215,6 @@ Cindy ist ein CrossFit-Benchmark, die anderen drei sind eigene abgestimmte Varia
 
 Umsetzung: `database.js` initialisiert `schema.js`, `seedExercises.js`, `exerciseDescriptions.js` und `seedChallenges.js`. Repositories kapseln SQL; `planPersistenceService.js` prüft die Austauschgruppen beim Speichern und Aktualisieren. `challengeService.js` berechnet die Rotation mit lokalen Kalenderdaten. `server.js` stellt alle API-Routen und den SPA-Fallback bereit. `EditableTrainingPlan.jsx` kapselt Übungstausch und Speicherung für Planner und PlansPage; die API-Schicht liegt in `frontend/src/services/`. Die Historie zeigt die Ergebnisse aller gespeicherten Wochen der aktuell angezeigten Challenge. Eine Auswahl anderer Challenge-Historien außerhalb ihrer Rotationswoche ist nicht umgesetzt.
 
-`GET /api/exercises/:id/info` nutzt die MediaWiki OpenSearch API: https://www.mediawiki.org/wiki/API:Opensearch . Die Ergebnisse sind weiterführende Links, keine fachliche Autorität für den Generator.
+Die externe Artikelsuche wurde auf Nutzerentscheidung entfernt; interne REST-API und lokale Übungsbeschreibungen bleiben bestehen.
 
 `FITDICH_DB_PATH` kann für Tests eine alternative Datenbankdatei oder `:memory:` angeben. Ohne diese Variable bleibt der bestehende lokale SQLite-Pfad unverändert. Kein Austausch von Nutzerdaten beim Seed.

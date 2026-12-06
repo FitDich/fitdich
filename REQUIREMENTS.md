@@ -1,6 +1,6 @@
 # FitDich – Anforderungsspezifikation
 
-Version: 0.4 (Umsetzungskandidat; offene Abnahme siehe Abschnitt 7)
+Version: 0.5 (Umsetzungskandidat; offene Abnahme siehe Abschnitt 7)
 Stand: 06.12.2026
 
 ## 1. Produktziel
@@ -28,7 +28,7 @@ Die folgenden Anforderungen sind interne Projektziele. Konkrete fachliche Regeln
 | F11 | AMRAP-Score | Nutzer geben ausschließlich vollständige Runden als nichtnegative Ganzzahl ein. Die Rundenzahl ist der Score; angebrochene Runden werden nicht berücksichtigt. Ungültige Werte werden abgewiesen. |
 | F12 | Ergebnis teilen | Challenge-Kennung, Bedingungen, Wochenkennung und Rundenzahl können als Text kopiert werden, damit Nutzer vergleichbare Ergebnisse privat teilen können. |
 | F13 | AMRAP-Ergebnisse speichern | Ergebnisse können einer konkreten Challenge und Kalenderwoche zugeordnet gespeichert werden. Eine lokale Ergebnishistorie je Challenge ist vorgesehen (Architekturvorschlag); mehrere Versuche zulassen, keine öffentliche Rangliste. |
-| F14 | Externe API | Eine fachlich sinnvolle externe Schnittstelle ergänzt die Anwendung. Umsetzungsentscheidung: optionale Wikipedia-Artikelsuche je Gym-Übung. Ein Ausfall darf die Plangenerierung nicht verhindern. |
+| F14 | Externe API | Entfällt auf Nutzerentscheidung vom 06.12.2026: Die externe Artikelsuche lieferte fachlich unpassende Treffer. Keine externe API als Produktziel. |
 
 ## 3. Geschäftsregeln
 
@@ -55,7 +55,7 @@ Die konkreten Regeln zu Split, Volumen, Trainingsparametern, Übungsauswahl, Kat
 | N06 | State Management | Eingaben, Plan und Ergebniszustände werden nachvollziehbar und konsistent verwaltet. |
 | N07 | Validierung | Eingaben werden im Frontend geprüft; das Backend prüft relevante Anfragen unabhängig davon und liefert verständliche Fehler. |
 | N08 | Persistenz | Die Anwendung liest und schreibt über das Backend in eine Datenbank; gespeicherte Daten bleiben nach Neustart erhalten. |
-| N09 | Fehlerbehandlung | Lade-, Leer- und Fehlerzustände werden behandelt; externe API-Ausfälle legen die Kernfunktion nicht lahm. |
+| N09 | Fehlerbehandlung | Lade-, Leer- und Fehlerzustände werden behandelt. |
 | N10 | Nachvollziehbarkeit | Jedes Gruppenmitglied kann die grundlegende Funktionsweise und die eigene Implementierung erklären. |
 | N11 | Versionierung und Dokumentation | Quellcode, Lockfile und Startanleitung sind versioniert; Secrets, generierte Dateien und IDE-spezifische Daten werden nicht eingecheckt. |
 
@@ -77,7 +77,7 @@ Keine Homegym-Planung, keine Benutzerauthentifizierung, keine Freundesverwaltung
 2. Optionale Trainingsdauer zurückgestellt.
 3. AMRAP-Pool vom Nutzer bestätigt; Bedingungen in SYSTEM.md und seedChallenges.js.
 4. Mehrere lokale Pläne und AMRAP-Historie je aktueller Challenge implementiert; Browserabnahme offen.
-5. Wikipedia-Artikelsuche als zusätzliche Wissensquelle implementiert; Live-Test offen.
+5. Externe API bewusst aus dem Produktumfang entfernt; Bonusziel entfällt.
 6. Datenmodell und API in SYSTEM.md v0.2; vollständige HTTP- und Browserabnahme offen.
 7. Klärung, wie der Prüfungsrechner auf das Repository zugreifen kann.
 
@@ -90,4 +90,4 @@ Keine Homegym-Planung, keine Benutzerauthentifizierung, keine Freundesverwaltung
 - Skizze.txt: ursprüngliche Produktidee; im Projektgespräch gemeinsam eingegrenzt und aktualisiert.
 - FitDich_Trainingsregelwerk_Antworten.txt und anschließende Abstimmung vom 02.12.2026: Grundlage von TRAINING_RULES.md.
 
-Hinweis: Die Bewertungsmatrix im Vorlesungsskript (S. 36) weicht von der separaten Prüfungsbeschreibung (S. 13) ab. Die Bonusanrechnung ist nicht eindeutig. Wir priorisieren die separate Prüfungsbeschreibung und betrachten die drei Bonuskriterien als interne Projektziele, ohne eine bestimmte Punktzahl zu garantieren.
+Hinweis: Die Bewertungsmatrix im Vorlesungsskript (S. 36) weicht von der separaten Prüfungsbeschreibung (S. 13) ab. Die Bonusanrechnung ist nicht eindeutig. Wir priorisieren die separate Prüfungsbeschreibung und betrachten Datenbank und Validierung als interne Projektziele, ohne eine bestimmte Punktzahl zu garantieren.

@@ -1,12 +1,11 @@
 import express from 'express';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { findAllGymExercises, findGymExercise, findAlternatives } from './repositories/exerciseRepository.js';
+import { findAllGymExercises, findAlternatives } from './repositories/exerciseRepository.js';
 import { generateTrainingPlan, ValidationError } from './services/trainingPlanService.js';
 import { listPlans } from './repositories/trainingPlanRepository.js';
 import { createPlan, requirePlan, changePlan } from './services/planPersistenceService.js';
 import { currentChallenge, challengeResults, recordResult } from './services/challengeService.js';
-import { searchExerciseInfo } from './services/exerciseInfoService.js';
 import { HttpError, parseId } from './services/errors.js';
 
 export const app = express();
@@ -17,11 +16,6 @@ app.get('/api/exercises/:id/alternatives', (req,res) => {
     const alternatives = findAlternatives(parseId(req.params.id));
     if (!alternatives) throw new HttpError(404,'Übung nicht gefunden.');
     res.json(alternatives);
-});
-app.get('/api/exercises/:id/info', async (req,res) => {
-    const exercise = findGymExercise(parseId(req.params.id));
-    if (!exercise) throw new HttpError(404,'Übung nicht gefunden.');
-    res.json(await searchExerciseInfo(exercise.name));
 });
 app.post('/api/plans/generate', (req,res) => res.json(generateTrainingPlan(req.body,findAllGymExercises())));
 app.get('/api/plans', (req,res) => res.json(listPlans()));
