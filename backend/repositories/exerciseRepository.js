@@ -1,6 +1,8 @@
 import { db } from "../database/database.js";
 export function findAllGymExercises() {
-    const exercises = db.prepare(`
+    const exercises = db
+        .prepare(
+            `
         SELECT
             id,
             name,
@@ -12,16 +14,21 @@ export function findAllGymExercises() {
         FROM exercises
         WHERE category = 'GYM'
         ORDER BY id
-    `).all();
-    return exercises.map(exercise => ({
+    `,
+        )
+        .all();
+    return exercises.map((exercise) => ({
         ...exercise,
-        isDefault: exercise.isDefault === 1
+        isDefault: exercise.isDefault === 1,
     }));
 }
 export function findAlternatives(id) {
     const exercises = findAllGymExercises();
-    const current = exercises.find(exercise => exercise.id === id);
-    if (!current)
-        return null;
-    return exercises.filter(exercise => exercise.id !== id && exercise.equivalenceGroup === current.equivalenceGroup);
+    const current = exercises.find((exercise) => exercise.id === id);
+    if (!current) return null;
+    return exercises.filter(
+        (exercise) =>
+            exercise.id !== id &&
+            exercise.equivalenceGroup === current.equivalenceGroup,
+    );
 }

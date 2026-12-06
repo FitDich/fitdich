@@ -27,7 +27,7 @@ npm start
 
 Vor `npm start` den Entwicklungsserver mit Ctrl+C beenden. Im Produktionsbetrieb ist die Anwendung unter http://127.0.0.1:3000 erreichbar; Express liefert den gebauten SPA-Code einschließlich direkter Routen wie `/planner` aus. Ein Build ist vor dem ersten Produktionsstart notwendig. Zum Beenden Ctrl+C.
 
-`npm test` enthält 24 Generator-, 12 Service-/SQLite- und 3 HTTP-Integrationstests (39 Tests erwartet). Die Tests benutzen eigene temporäre Datenbanken. Nach dem Refactoring wurden 36 Tests ohne externe npm-Abhängigkeiten erfolgreich ausgeführt; die HTTP-Tests, der Build und der Browser müssen nach Installation lokal abgenommen werden (siehe PROGRESS.md).
+`npm test` enthält 24 Generator-, 12 Service-/SQLite- und 3 HTTP-Integrationstests (39 Tests erwartet). Die Tests benutzen eigene temporäre Datenbanken.
 
 ## Funktionen
 
@@ -60,8 +60,7 @@ fitdich/
 ├── vite.config.js
 ├── REQUIREMENTS.md
 ├── TRAINING_RULES.md
-├── SYSTEM.md
-└── PROGRESS.md
+└── SYSTEM.md
 ```
 
 React sendet HTTP/JSON-Anfragen an Express; die Geschäftslogik liegt im Backend, SQL in den Repositories. 

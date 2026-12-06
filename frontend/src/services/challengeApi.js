@@ -11,6 +11,6 @@ export function getChallengeResults(id, signal) {
 export function saveChallengeResult(id, input) {
     return request(`/api/challenges/${id}/results`, {
         method: "POST",
-        body: input
+        body: input,
     });
 }

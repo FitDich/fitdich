@@ -2,8 +2,16 @@ import { useState } from "react";
 import TrainingPlanView from "./TrainingPlanView.jsx";
 import { savePlan } from "../services/trainingPlanApi.js";
 
-const LEVELS = { BEGINNER: "Anfänger", INTERMEDIATE: "Fortgeschritten", ATHLETE: "Athlet" };
-const GOALS = { HYPERTROPHY: "Hypertrophie", STRENGTH: "Maximalkraft", ENDURANCE: "Kraftausdauer" };
+const LEVELS = {
+    BEGINNER: "Anfänger",
+    INTERMEDIATE: "Fortgeschritten",
+    ATHLETE: "Athlet",
+};
+const GOALS = {
+    HYPERTROPHY: "Hypertrophie",
+    STRENGTH: "Maximalkraft",
+    ENDURANCE: "Kraftausdauer",
+};
 
 export default function EditableTrainingPlan({ plan, onChange }) {
     const [saving, setSaving] = useState(false);
@@ -14,15 +22,15 @@ export default function EditableTrainingPlan({ plan, onChange }) {
         setMessage("");
         setError("");
         // Nur den ausgewählten Planeintrag ersetzen; Trainingsparameter bleiben erhalten.
-        const days = plan.days.map(day => {
+        const days = plan.days.map((day) => {
             if (day.weekday !== weekday) return day;
-            const exercises = day.exercises.map(exercise => {
+            const exercises = day.exercises.map((exercise) => {
                 if (exercise.position !== position) return exercise;
                 return {
                     ...exercise,
                     exerciseId: next.id,
                     name: next.name,
-                    muscleGroup: next.muscleGroup
+                    muscleGroup: next.muscleGroup,
                 };
             });
             return { ...day, exercises };
@@ -54,11 +62,23 @@ export default function EditableTrainingPlan({ plan, onChange }) {
                     disabled={saving}
                     onClick={save}
                 >
-                    {saving ? "Speichert …" : plan.id ? "Änderungen speichern" : "Trainingsplan speichern"}
+                    {saving
+                        ? "Speichert …"
+                        : plan.id
+                          ? "Änderungen speichern"
+                          : "Trainingsplan speichern"}
                 </button>
-                <p>Übungen lassen sich innerhalb ihrer Äquivalenzgruppe tauschen. Änderungen werden erst beim Speichern dauerhaft übernommen.</p>
+                <p>
+                    Übungen lassen sich innerhalb ihrer Äquivalenzgruppe
+                    tauschen. Änderungen werden erst beim Speichern dauerhaft
+                    übernommen.
+                </p>
                 {message && <p role="status">{message}</p>}
-                {error && <p role="alert" className="planner-error">{error}</p>}
+                {error && (
+                    <p role="alert" className="planner-error">
+                        {error}
+                    </p>
+                )}
             </section>
             <TrainingPlanView
                 plan={plan}

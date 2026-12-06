@@ -15,7 +15,10 @@ export async function request(path, { method = "GET", body, signal } = {}) {
 
     const data = await response.json().catch(() => null);
     if (!response.ok) {
-        throw new Error(data?.message || `Anfrage fehlgeschlagen (HTTP ${response.status}).`);
+        throw new Error(
+            data?.message ||
+                `Anfrage fehlgeschlagen (HTTP ${response.status}).`,
+        );
     }
     if (data === null) throw new Error("Ungültige Serverantwort.");
     return data;

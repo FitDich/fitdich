@@ -2,7 +2,7 @@
 
 Version 0.4 – Implementierungskandidat, 06.12.2026
 
-Verbindliche Produkt- und Trainingsregeln: REQUIREMENTS.md (v0.5), TRAINING_RULES.md (v1.0). Dieses Dokument konkretisiert sie technisch. Die beschriebenen Kernverträge sind im Quellcode umgesetzt. Die vollständige HTTP-, Browser- und Build-Abnahme ist offen; siehe PROGRESS.md.
+Verbindliche Produkt- und Trainingsregeln: REQUIREMENTS.md (v0.5), TRAINING_RULES.md (v1.0). Dieses Dokument konkretisiert sie technisch. Die beschriebenen Kernverträge sind im Quellcode umgesetzt.
 
 ## 1. Technologie und Laufzeit
 
@@ -42,7 +42,6 @@ fitdich/
   REQUIREMENTS.md
   TRAINING_RULES.md
   SYSTEM.md
-  PROGRESS.md
 ```
 
 Routes definieren HTTP-Pfade und Methoden; Controller nehmen Requests entgegen, validieren deren Form und erzeugen Responses; Services wenden fachliche Regeln an und validieren fachliche Zusammenhänge; Repositories kapseln SQL. Bei kleinen Endpunkten dürfen Route und Controller in einem Modul liegen. `trainingRules.js` enthält die zentralen Trainingsregeln. Übungsstammdaten und AMRAP-Pool sind versionierte Seed-Daten.

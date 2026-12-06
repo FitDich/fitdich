@@ -2,7 +2,7 @@ import {
     ALLOWED_TRAINING_DAYS,
     GOAL_PARAMETERS,
     WEEK_TEMPLATES,
-    EXERCISE_TEMPLATES
+    EXERCISE_TEMPLATES,
 } from "./trainingRules.js";
 
 import { ValidationError } from "./errors.js";
@@ -26,28 +26,26 @@ export function validateInput(input) {
         !ALLOWED_TRAINING_DAYS[level].includes(daysPerWeek)
     ) {
         throw new ValidationError(
-            "Ungültige Anzahl an Trainingstagen für dieses Fitnesslevel."
+            "Ungültige Anzahl an Trainingstagen für dieses Fitnesslevel.",
         );
     }
 
-    if (
-        typeof goal !== "string" ||
-        !Object.hasOwn(GOAL_PARAMETERS, goal)
-    ) {
+    if (typeof goal !== "string" || !Object.hasOwn(GOAL_PARAMETERS, goal)) {
         throw new ValidationError("Ungültiges Trainingsziel.");
     }
 }
 
 function findDefaultExercise(exercises, equivalenceGroup) {
-    const matches = exercises.filter(exercise =>
-        exercise.category === "GYM" &&
-        exercise.equivalenceGroup === equivalenceGroup &&
-        exercise.isDefault === true
+    const matches = exercises.filter(
+        (exercise) =>
+            exercise.category === "GYM" &&
+            exercise.equivalenceGroup === equivalenceGroup &&
+            exercise.isDefault === true,
     );
 
     if (matches.length !== 1) {
         throw new Error(
-            `Keine eindeutige Standardübung für ${equivalenceGroup}.`
+            `Keine eindeutige Standardübung für ${equivalenceGroup}.`,
         );
     }
 
@@ -73,7 +71,7 @@ export function calculateMetrics(days) {
         exerciseCount,
         totalSets,
         repsMin,
-        repsMax
+        repsMax,
     };
 }
 
@@ -84,13 +82,13 @@ function createExplanations(input, metrics) {
     const levelNames = {
         BEGINNER: "Anfänger",
         INTERMEDIATE: "Fortgeschritten",
-        ATHLETE: "Athlet"
+        ATHLETE: "Athlet",
     };
 
     const goalNames = {
         HYPERTROPHY: "Hypertrophie",
         STRENGTH: "Maximalkraft",
-        ENDURANCE: "Kraftausdauer"
+        ENDURANCE: "Kraftausdauer",
     };
 
     const splitExplanations = {
@@ -98,12 +96,13 @@ function createExplanations(input, metrics) {
         3: "Oberkörper-, Unterkörper- und Ganzkörpertraining verteilen die Belastung über drei Tage.",
         4: "Oberkörper und Unterkörper werden jeweils zweimal pro Woche trainiert.",
         5: "Push, Pull und Legs werden mit einer Oberkörper- und einer Unterkörpereinheit kombiniert.",
-        6: "Der Push-Pull-Legs-Split wird zweimal pro Woche durchgeführt."
+        6: "Der Push-Pull-Legs-Split wird zweimal pro Woche durchgeführt.",
     };
 
-    const rest = parameters.restMinSeconds === parameters.restMaxSeconds
-        ? `${parameters.restMinSeconds}`
-        : `${parameters.restMinSeconds}–${parameters.restMaxSeconds}`;
+    const rest =
+        parameters.restMinSeconds === parameters.restMaxSeconds
+            ? `${parameters.restMinSeconds}`
+            : `${parameters.restMinSeconds}–${parameters.restMaxSeconds}`;
 
     const explanations = [
         `Dein Fitnesslevel ${levelNames[level]} erlaubt in FitDich ${daysPerWeek} Trainingstage pro Woche.`,
@@ -120,12 +119,12 @@ function createExplanations(input, metrics) {
 
         "Eine langfristige Progression erfolgt durch schrittweise Belastungssteigerung bei kontrollierter Übungsausführung.",
 
-        "Der Plan basiert auf einem vereinfachten Regelwerk und berücksichtigt keine individuelle Regenerationsberechnung."
+        "Der Plan basiert auf einem vereinfachten Regelwerk und berücksichtigt keine individuelle Regenerationsberechnung.",
     ];
 
     if (daysPerWeek === 2 || daysPerWeek === 3) {
         explanations.push(
-            "Im Ganzkörpertraining werden die Arme bereits durch mehrgelenkige Übungen indirekt belastet. Deshalb sind dort keine zusätzlichen isolierten Armübungen vorgesehen."
+            "Im Ganzkörpertraining werden die Arme bereits durch mehrgelenkige Übungen indirekt belastet. Deshalb sind dort keine zusätzlichen isolierten Armübungen vorgesehen.",
         );
     }
 
@@ -147,7 +146,7 @@ export function generateTrainingPlan(input, exercises) {
             (equivalenceGroup, index) => {
                 const exercise = findDefaultExercise(
                     exercises,
-                    equivalenceGroup
+                    equivalenceGroup,
                 );
 
                 return {
@@ -156,15 +155,15 @@ export function generateTrainingPlan(input, exercises) {
                     muscleGroup: exercise.muscleGroup,
                     equivalenceGroup: exercise.equivalenceGroup,
                     position: index + 1,
-                    ...parameters
+                    ...parameters,
                 };
-            }
+            },
         );
 
         return {
             weekday,
             template,
-            exercises: plannedExercises
+            exercises: plannedExercises,
         };
     });
 
@@ -177,6 +176,6 @@ export function generateTrainingPlan(input, exercises) {
         goal,
         days,
         metrics,
-        explanations
+        explanations,
     };
 }
