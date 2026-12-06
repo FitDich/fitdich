@@ -1,0 +1,62 @@
+.exercises-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+.exercise-filter {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 280px;
+    margin: 24px 0;
+}
+
+.exercise-filter label {
+    font-weight: bold;
+}
+
+.exercise-filter select {
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.exercise-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    gap: 16px;
+}
+
+.exercise-card {
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background-color: var(--surface);
+    color: var(--text);
+}
+
+.exercise-card h2 {
+    margin-top: 0;
+    font-size: 18px;
+}
+
+.exercise-type {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 6px;
+    background-color: var(--surface-alt);
+    font-size: 13px;
+}
+
+.exercise-type {
+    color: var(--accent-purple);
+}
+
+.exercise-card p {
+    color: var(--muted);
+    line-height: 1.6;
+}

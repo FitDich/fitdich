@@ -1,7 +1,7 @@
 # FitDich – Anforderungsspezifikation
 
-Version: 0.3 (konsolidierter Stand; offene Punkte siehe Abschnitt 7)
-Stand: 02.12.2026
+Version: 0.5 (Umsetzungskandidat; offene Abnahme siehe Abschnitt 7)
+Stand: 06.12.2026
 
 ## 1. Produktziel
 
@@ -24,11 +24,11 @@ Die folgenden Anforderungen sind interne Projektziele. Konkrete fachliche Regeln
 | F07 | Übungsaustausch | Eine Planübung kann durch eine andere Übung derselben nominalen Äquivalenzgruppe ersetzt werden. Die Auswahl schließt die Ausgangsübung aus; ohne Alternative erscheint ein Hinweis. |
 | F08 | Wissensvermittlung | Der generierte Plan erklärt die tatsächlich angewandten Regeln zu Split, Volumen, Trainingsparametern und Übungsauswahl bzw. Austausch. |
 | F09 | Pläne speichern und laden | Mehrere Pläne können lokal über das Backend gespeichert und später wieder geladen werden (Architekturvorschlag). Austauschänderungen bleiben bei expliziter Speicherung erhalten; bereits gespeicherte Parameter werden nicht automatisch durch neue Regeln ersetzt. |
-| F10 | Wöchentliche AMRAP-Challenge | Ein fester Pool von voraussichtlich vier Challenges rotiert automatisch nach Kalenderwochen. Jede Challenge besteht aus 3–5 unterschiedlichen Bodyweight-Übungen mit festgelegten Wiederholungen, Reihenfolge und Zeitspanne. In derselben Woche wird bei identischem Pool dieselbe Challenge angezeigt; nach dem letzten Eintrag beginnt die Rotation erneut. |
+| F10 | Wöchentliche AMRAP-Challenge | Ein fester Pool von vier Challenges rotiert automatisch nach Kalenderwochen. Jede Challenge besteht aus 3–5 unterschiedlichen Bodyweight-Übungen mit festgelegten Wiederholungen, Reihenfolge und Zeitspanne. In derselben Woche wird bei identischem Pool dieselbe Challenge angezeigt; nach dem letzten Eintrag beginnt die Rotation erneut. |
 | F11 | AMRAP-Score | Nutzer geben ausschließlich vollständige Runden als nichtnegative Ganzzahl ein. Die Rundenzahl ist der Score; angebrochene Runden werden nicht berücksichtigt. Ungültige Werte werden abgewiesen. |
 | F12 | Ergebnis teilen | Challenge-Kennung, Bedingungen, Wochenkennung und Rundenzahl können als Text kopiert werden, damit Nutzer vergleichbare Ergebnisse privat teilen können. |
 | F13 | AMRAP-Ergebnisse speichern | Ergebnisse können einer konkreten Challenge und Kalenderwoche zugeordnet gespeichert werden. Eine lokale Ergebnishistorie je Challenge ist vorgesehen (Architekturvorschlag); mehrere Versuche zulassen, keine öffentliche Rangliste. |
-| F14 | Externe API | Eine fachlich sinnvolle externe Schnittstelle ergänzt die Anwendung. Anbieter und Anwendungsfall sind offen. Ein Ausfall darf die Plangenerierung nicht verhindern. |
+| F14 | Externe API | Entfällt auf Nutzerentscheidung vom 06.12.2026: Die externe Artikelsuche lieferte fachlich unpassende Treffer. Keine externe API als Produktziel. |
 
 ## 3. Geschäftsregeln
 
@@ -39,7 +39,7 @@ Die folgenden Anforderungen sind interne Projektziele. Konkrete fachliche Regeln
 - G05: Übungen werden über nominale Äquivalenzgruppen klassifiziert. Gruppenkennungen müssen eindeutig sein; die konkrete Klassifikation folgt dem fachlichen Regelwerk.
 - G06: Der Trainingsplaner berücksichtigt ausschließlich Gym-Training. AMRAP verwendet gesonderte Bodyweight-Übungen. Die gemeinsame Übungstabelle unterscheidet GYM und AMRAP; Muskelgruppe ist als eigenes Attribut für den GYM-Filter vorgesehen. AMRAP benötigt keine Äquivalenzgruppe.
 - G07: Challenge-Scores sind nur bei vergleichbaren Workout-Bedingungen sinnvoll vergleichbar. Die Anwendung verifiziert keine tatsächlich erbrachten Leistungen.
-- G08: Wochenregel: Montag 00:00 Uhr, Zeitzone Europe/Berlin. Eine feste Referenzwoche (Vorschlag: 30.11.2026) und stabile Pool-Reihenfolge bestimmen die Rotation. Konkreter Pool folgt.
+- G08: Wochenregel: Montag 00:00 Uhr, Zeitzone Europe/Berlin. Die Referenzwoche beginnt am 30.11.2026. Stabile Reihenfolge: Cindy, Full Body Burn, Explosive Power, Core & Conditioning.
 
 Die konkreten Regeln zu Split, Volumen, Trainingsparametern, Übungsauswahl, Kategorien und Begründungen sind in TRAINING_RULES.md definiert. Diese Datei ist die maßgebliche fachliche Referenz für den Generator.
 
@@ -55,7 +55,7 @@ Die konkreten Regeln zu Split, Volumen, Trainingsparametern, Übungsauswahl, Kat
 | N06 | State Management | Eingaben, Plan und Ergebniszustände werden nachvollziehbar und konsistent verwaltet. |
 | N07 | Validierung | Eingaben werden im Frontend geprüft; das Backend prüft relevante Anfragen unabhängig davon und liefert verständliche Fehler. |
 | N08 | Persistenz | Die Anwendung liest und schreibt über das Backend in eine Datenbank; gespeicherte Daten bleiben nach Neustart erhalten. |
-| N09 | Fehlerbehandlung | Lade-, Leer- und Fehlerzustände werden behandelt; externe API-Ausfälle legen die Kernfunktion nicht lahm. |
+| N09 | Fehlerbehandlung | Lade-, Leer- und Fehlerzustände werden behandelt. |
 | N10 | Nachvollziehbarkeit | Jedes Gruppenmitglied kann die grundlegende Funktionsweise und die eigene Implementierung erklären. |
 | N11 | Versionierung und Dokumentation | Quellcode, Lockfile und Startanleitung sind versioniert; Secrets, generierte Dateien und IDE-spezifische Daten werden nicht eingecheckt. |
 
@@ -75,10 +75,10 @@ Keine Homegym-Planung, keine Benutzerauthentifizierung, keine Freundesverwaltung
 
 1. Trainingsregelwerk konsolidiert (TRAINING_RULES.md); Referenzfälle und konkrete Übungsbeschreibungen bei Umsetzung prüfen bzw. ergänzen.
 2. Optionale Trainingsdauer zurückgestellt.
-3. Konkrete AMRAP-Übungen, Namen, Dauer, Wiederholungen und Pool-Reihenfolge folgen vom Nutzer. Referenzwoche ist ein Architekturvorschlag.
-4. Speicherumfang: mehrere Pläne und lokale AMRAP-Historie als Architekturvorschlag in SYSTEM.md.
-5. Sinnvoller Anwendungsfall und Anbieter der externen API.
-6. Detailliertes Datenmodell und API-Entwurf in SYSTEM.md v0.1; bei Implementierung prüfen.
+3. AMRAP-Pool vom Nutzer bestätigt; Bedingungen in SYSTEM.md und seedChallenges.js.
+4. Mehrere lokale Pläne und AMRAP-Historie je aktueller Challenge implementiert; Browserabnahme offen.
+5. Externe API bewusst aus dem Produktumfang entfernt; Bonusziel entfällt.
+6. Datenmodell und API in SYSTEM.md v0.2; vollständige HTTP- und Browserabnahme offen.
 7. Klärung, wie der Prüfungsrechner auf das Repository zugreifen kann.
 
 ## 8. Quellen und Prüfungsabgleich
@@ -90,4 +90,4 @@ Keine Homegym-Planung, keine Benutzerauthentifizierung, keine Freundesverwaltung
 - Skizze.txt: ursprüngliche Produktidee; im Projektgespräch gemeinsam eingegrenzt und aktualisiert.
 - FitDich_Trainingsregelwerk_Antworten.txt und anschließende Abstimmung vom 02.12.2026: Grundlage von TRAINING_RULES.md.
 
-Hinweis: Die Bewertungsmatrix im Vorlesungsskript (S. 36) weicht von der separaten Prüfungsbeschreibung (S. 13) ab. Die Bonusanrechnung ist nicht eindeutig. Wir priorisieren die separate Prüfungsbeschreibung und betrachten die drei Bonuskriterien als interne Projektziele, ohne eine bestimmte Punktzahl zu garantieren.
+Hinweis: Die Bewertungsmatrix im Vorlesungsskript (S. 36) weicht von der separaten Prüfungsbeschreibung (S. 13) ab. Die Bonusanrechnung ist nicht eindeutig. Wir priorisieren die separate Prüfungsbeschreibung und betrachten Datenbank und Validierung als interne Projektziele, ohne eine bestimmte Punktzahl zu garantieren.
