@@ -21,7 +21,6 @@ export default function ChallengePage() {
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState("");
     const [message, setMessage] = useState("");
-    const [share, setShare] = useState("");
     const [historyError, setHistoryError] = useState("");
 
     useEffect(() => {
@@ -62,7 +61,6 @@ export default function ChallengePage() {
             });
             setResults(previous => [result, ...previous]);
             setRounds("");
-            setShare(shareText(challenge, result));
             setMessage("Ergebnis gespeichert.");
         } catch (error) {
             setError(error.message);
@@ -73,13 +71,12 @@ export default function ChallengePage() {
 
     async function copy(result) {
         const text = shareText(challenge, result);
-        setShare(text);
         setMessage("");
         try {
             await navigator.clipboard.writeText(text);
             setMessage("Ergebnis kopiert.");
         } catch {
-            setMessage("Automatisches Kopieren nicht möglich. Kopiere den Text manuell.");
+            setMessage("Kopieren nicht möglich. Bitte prüfe die Zwischenablage-Berechtigung deines Browsers und versuche es erneut.");
         }
     }
 
@@ -122,12 +119,6 @@ export default function ChallengePage() {
                         </button>
                     </form>
                     {message && <p role="status">{message}</p>}
-                    {share && (
-                        <section className="planner-panel">
-                            <h2>Ergebnis teilen</h2>
-                            <textarea aria-label="Ergebnis zum Kopieren" rows={8} readOnly value={share} />
-                        </section>
-                    )}
                     <section className="planner-panel">
                         <h2>Deine Historie für {challenge.name}</h2>
                         {historyError && <p role="alert">{historyError}</p>}
