@@ -43,6 +43,8 @@ app.use((error,req,res,next) => {
     res.status(500).json({message:'Ein interner Fehler ist aufgetreten.'});
 });
 // Import in Integrationstests startet keinen Server.
+const port = Number(process.env.PORT) || 3000;
+const host = process.env.PORT ? '0.0.0.0' : '127.0.0.1';
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-    app.listen(3000,'127.0.0.1',() => console.log('FitDich backend running on http://127.0.0.1:3000'));
+    app.listen(port,host,() => console.log(`FitDich backend running on http://${host}:${port}`));
 }
