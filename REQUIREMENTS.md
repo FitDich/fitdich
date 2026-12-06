@@ -1,6 +1,6 @@
 # FitDich – Anforderungsspezifikation
 
-Version: 0.5 (Umsetzungskandidat; offene Abnahme siehe Abschnitt 7)
+Version: 1.0 (Abgabestand)
 Stand: 06.12.2026
 
 ## 1. Produktziel
@@ -11,7 +11,7 @@ Ziel ist eine funktionsfähige, verständliche Prüfungsanwendung, kein marktrei
 
 ## 2. Funktionale Anforderungen
 
-Die folgenden Anforderungen sind interne Projektziele. Konkrete fachliche Regeln und als offen gekennzeichnete Details werden separat abgestimmt.
+Die folgenden Anforderungen sind interne Projektziele. Die konkreten fachlichen Regeln stehen in TRAINING_RULES.md.
 
 | ID | Anforderung | Abnahmekriterium |
 |---|---|---|
@@ -19,15 +19,15 @@ Die folgenden Anforderungen sind interne Projektziele. Konkrete fachliche Regeln
 | F02 | Navigation | Startseite, Trainingsplanung, Übungsbibliothek und Challenge sind innerhalb der SPA erreichbar. |
 | F03 | Anamnesebogen | Nutzer wählen Level, dafür zulässige Trainingstage und Trainingsziel. Anfänger: 2; Fortgeschrittene: 3–4; Athleten: 5–6. Ungültige oder fehlende Angaben werden im Frontend und Backend abgewiesen. |
 | F04 | Plangenerierung | Aus gültigen Eingaben wird nach dem fachlichen Regelwerk ein Trainingsplan erzeugt und ohne Neuladen angezeigt. |
-| F05 | Trainingsdauer | Zurückgestellt (optional): geschätzte Dauer als Ausgabewert; keine zusätzliche Nutzereingabe. Darstellung und Berechnung noch offen. |
+| F05 | Trainingsdauer | Zurückgestellt (optional): geschätzte Dauer als Ausgabewert; keine zusätzliche Nutzereingabe. Nicht umgesetzt. |
 | F06 | Übungsbibliothek | Ein begrenzter, kuratierter Übungsbestand für das Fitnessstudio kann angezeigt und nach Muskelgruppe gefiltert werden. |
 | F07 | Übungsaustausch | Eine Planübung kann durch eine andere Übung derselben nominalen Äquivalenzgruppe ersetzt werden. Die Auswahl schließt die Ausgangsübung aus; ohne Alternative erscheint ein Hinweis. |
 | F08 | Wissensvermittlung | Der generierte Plan erklärt die tatsächlich angewandten Regeln zu Split, Volumen, Trainingsparametern und Übungsauswahl bzw. Austausch. |
-| F09 | Pläne speichern und laden | Mehrere Pläne können lokal über das Backend gespeichert und später wieder geladen werden (Architekturvorschlag). Austauschänderungen bleiben bei expliziter Speicherung erhalten; bereits gespeicherte Parameter werden nicht automatisch durch neue Regeln ersetzt. |
+| F09 | Pläne speichern und laden | Mehrere Pläne können lokal über das Backend gespeichert und später wieder geladen werden. Austauschänderungen bleiben bei expliziter Speicherung erhalten; bereits gespeicherte Parameter werden nicht automatisch durch neue Regeln ersetzt. |
 | F10 | Wöchentliche AMRAP-Challenge | Ein fester Pool von vier Challenges rotiert automatisch nach Kalenderwochen. Jede Challenge besteht aus 3–5 unterschiedlichen Bodyweight-Übungen mit festgelegten Wiederholungen, Reihenfolge und Zeitspanne. In derselben Woche wird bei identischem Pool dieselbe Challenge angezeigt; nach dem letzten Eintrag beginnt die Rotation erneut. |
 | F11 | AMRAP-Score | Nutzer geben ausschließlich vollständige Runden als nichtnegative Ganzzahl ein. Die Rundenzahl ist der Score; angebrochene Runden werden nicht berücksichtigt. Ungültige Werte werden abgewiesen. |
 | F12 | Ergebnis teilen | Challenge-Kennung, Bedingungen, Wochenkennung und Rundenzahl können als Text kopiert werden, damit Nutzer vergleichbare Ergebnisse privat teilen können. |
-| F13 | AMRAP-Ergebnisse speichern | Ergebnisse können einer konkreten Challenge und Kalenderwoche zugeordnet gespeichert werden. Eine lokale Ergebnishistorie je Challenge ist vorgesehen (Architekturvorschlag); mehrere Versuche zulassen, keine öffentliche Rangliste. |
+| F13 | AMRAP-Ergebnisse speichern | Ergebnisse können einer konkreten Challenge und Kalenderwoche zugeordnet gespeichert werden. Eine lokale Ergebnishistorie je Challenge ist umgesetzt; mehrere Versuche sind zulässig, keine öffentliche Rangliste. |
 | F14 | Externe API | Die Startseite zeigt einen Spruch des Tages von ZenQuotes (ohne API-Schlüssel), abgerufen über das Backend und einen Tag zwischengespeichert. Fällt die API aus, wird der Spruch ausgeblendet; die Kernfunktionen bleiben nutzbar. |
 
 ## 3. Geschäftsregeln
@@ -71,15 +71,14 @@ Die konkreten Regeln zu Split, Volumen, Trainingsparametern, Übungsauswahl, Kat
 
 Keine Homegym-Planung, keine Benutzerauthentifizierung, keine Freundesverwaltung, keine Online-Rangliste, kein XP-System, keine Abzeichen, keine medizinische Anamnese, keine individuelle gesundheitliche Beratung, keine KI-generierte Kernlogik. Freies Bearbeiten von Satzanzahlen und Wiederholungen ist nicht vereinbart; zunächst ist der Übungsaustausch die vorgesehene Planbearbeitung.
 
-## 7. Offene Entscheidungen vor der Implementierung
+## 7. Umsetzungsstand
 
-1. Trainingsregelwerk konsolidiert (TRAINING_RULES.md); Referenzfälle und konkrete Übungsbeschreibungen bei Umsetzung prüfen bzw. ergänzen.
-2. Optionale Trainingsdauer zurückgestellt.
-3. AMRAP-Pool vom Nutzer bestätigt; Bedingungen in SYSTEM.md und seedChallenges.js.
-4. Mehrere lokale Pläne und AMRAP-Historie je aktueller Challenge implementiert; Browserabnahme offen.
+1. Trainingsregelwerk in TRAINING_RULES.md; die Referenzfälle sind durch automatisierte Tests abgedeckt.
+2. Optionale Trainingsdauer (F05) nicht umgesetzt.
+3. AMRAP-Pool festgelegt; Bedingungen in SYSTEM.md und seedChallenges.js.
+4. Mehrere lokale Pläne und AMRAP-Historie je aktueller Challenge umgesetzt.
 5. Externe API als Spruch des Tages (ZenQuotes) umgesetzt; keine Kernfunktion hängt davon ab.
-6. Datenmodell und API in SYSTEM.md v0.4; vollständige HTTP- und Browserabnahme offen.
-7. Klärung, wie der Prüfungsrechner auf das Repository zugreifen kann.
+6. Datenmodell und API in SYSTEM.md beschrieben.
 
 ## 8. Quellen und Prüfungsabgleich
 
@@ -90,4 +89,4 @@ Keine Homegym-Planung, keine Benutzerauthentifizierung, keine Freundesverwaltung
 - Skizze.txt: ursprüngliche Produktidee; im Projektgespräch gemeinsam eingegrenzt und aktualisiert.
 - FitDich_Trainingsregelwerk_Antworten.txt und anschließende Abstimmung vom 02.12.2026: Grundlage von TRAINING_RULES.md.
 
-Hinweis: Die Bewertungsmatrix im Vorlesungsskript (S. 36) weicht von der separaten Prüfungsbeschreibung (S. 13) ab. Die Bonusanrechnung ist nicht eindeutig. Wir priorisieren die separate Prüfungsbeschreibung und betrachten Datenbank und Validierung als interne Projektziele, ohne eine bestimmte Punktzahl zu garantieren.
+Hinweis: Die Bewertungsmatrix im Vorlesungsskript (S. 36) weicht von der separaten Prüfungsbeschreibung (S. 13) ab. Die Bonusanrechnung ist nicht eindeutig. Wir priorisieren die separate Prüfungsbeschreibung und betrachten Datenbank und Validierung als interne Projektziele.

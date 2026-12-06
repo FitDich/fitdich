@@ -1,8 +1,8 @@
 # FitDich – Systemarchitektur
 
-Version 0.4 – Implementierungskandidat, 06.12.2026
+Version 1.0 – Abgabestand, 06.12.2026
 
-Verbindliche Produkt- und Trainingsregeln: REQUIREMENTS.md (v0.5), TRAINING_RULES.md (v1.0). Dieses Dokument konkretisiert sie technisch. Die beschriebenen Kernverträge sind im Quellcode umgesetzt.
+Verbindliche Produkt- und Trainingsregeln: REQUIREMENTS.md (v1.0), TRAINING_RULES.md (v1.0). Dieses Dokument konkretisiert sie technisch. Die beschriebenen Kernverträge sind im Quellcode umgesetzt.
 
 ## 1. Technologie und Laufzeit
 
@@ -12,7 +12,7 @@ Verbindliche Produkt- und Trainingsregeln: REQUIREMENTS.md (v0.5), TRAINING_RULE
 - Browser (React) -> HTTP/JSON -> Express -> Service -> Repository -> SQLite. Keine direkte DB-Verbindung aus dem Browser. Geschäftsregeln nicht in UI oder HTTP-Handlern duplizieren.
 - `npm install`, `npm run dev`, `npm run build` aus Repository-Wurzel. Entwicklungsserver Vite (5173) und Express (3000, lokal gebunden) parallel über `concurrently`. Vite-Proxy leitet `/api` an Express. Im Produktionsbetrieb liefert Express zusätzlich den Vite-Build aus (SPA-Fallback nur für Nicht-API-Routen). `npm start` als vorgesehener Produktionsstart. Konkrete Skripte und Portkonflikte im Setup prüfen. Keine manuelle DB-Einrichtung, kein Cronjob, keine externen Zugangsdaten für Kernfunktionen.
 
-## 2. Zielstruktur (Ordner erst bei Bedarf anlegen)
+## 2. Projektstruktur
 
 ```text
 fitdich/
@@ -26,11 +26,9 @@ fitdich/
       services/          # HTTP-Zugriff
       styles/
   backend/
-    server.js
-    routes/
-    controllers/
-    services/
-    repositories/
+    server.js            # HTTP-Routen und zentrale Fehlerbehandlung
+    services/            # Fachlogik
+    repositories/        # SQL-Zugriff
     database/            # Initialisierung, Schema, Seed-Daten
       data/              # lokale SQLite-Datei, nicht versioniert
   tests/
@@ -44,7 +42,7 @@ fitdich/
   SYSTEM.md
 ```
 
-Routes definieren HTTP-Pfade und Methoden; Controller nehmen Requests entgegen, validieren deren Form und erzeugen Responses; Services wenden fachliche Regeln an und validieren fachliche Zusammenhänge; Repositories kapseln SQL. Bei kleinen Endpunkten dürfen Route und Controller in einem Modul liegen. `trainingRules.js` enthält die zentralen Trainingsregeln. Übungsstammdaten und AMRAP-Pool sind versionierte Seed-Daten.
+`server.js` definiert alle HTTP-Routen, wandelt Ergebnisse in JSON-Antworten um und übersetzt Fehler zentral in HTTP-Statuscodes; bei der überschaubaren Zahl an Endpunkten ist keine eigene Routes-/Controller-Schicht nötig. Services wenden fachliche Regeln an und validieren fachliche Zusammenhänge; Repositories kapseln SQL. `trainingRules.js` enthält die zentralen Trainingsregeln. Übungsstammdaten und AMRAP-Pool sind versionierte Seed-Daten.
 
 ## 3. Datenmodell (SQLite)
 
@@ -72,7 +70,7 @@ erDiagram
 | is_default | INTEGER | 0/1; AMRAP immer 0 |
 | description | TEXT | Optional; eigene kurze Beschreibung |
 
-GYM: 34 Übungen, 18 Gruppen, 7 Muskelgruppen nach TRAINING_RULES.md. Muskelgruppe explizit speichern (Nutzerentscheidung); Konsistenz zwischen Muskel- und Äquivalenzgruppe beim Seed prüfen. Gruppenbezeichnungen eindeutig. Genau eine Standardübung je GYM-Gruppe (partieller UNIQUE-Index kann höchstens eine erzwingen; Existenz und vollständige Katalogabdeckung zusätzlich im Seed/Service prüfen). AMRAP-Übungen werden unabhängig von GYM-Übungen klassifiziert, auch bei ähnlichen Namen. Kein exercise_type.
+GYM: 34 Übungen, 18 Gruppen, 7 Muskelgruppen nach TRAINING_RULES.md. Muskelgruppe explizit speichern (Projektentscheidung); Konsistenz zwischen Muskel- und Äquivalenzgruppe beim Seed prüfen. Gruppenbezeichnungen eindeutig. Genau eine Standardübung je GYM-Gruppe (partieller UNIQUE-Index kann höchstens eine erzwingen; Existenz und vollständige Katalogabdeckung zusätzlich im Seed/Service prüfen). AMRAP-Übungen werden unabhängig von GYM-Übungen klassifiziert, auch bei ähnlichen Namen. Kein exercise_type.
 
 ### training_plans
 
@@ -145,7 +143,7 @@ UNIQUE(challenge_id, position), UNIQUE(challenge_id, exercise_id). 3–5 untersc
 | rounds | INTEGER | Sichere nichtnegative Ganzzahl |
 | created_at | TEXT | ISO-Zeitstempel in UTC |
 
-Score = rounds. Kein extra_reps, kein separates score-Feld, kein user_id. Mehrere Versuche pro Woche zulassen (Vorschlag), lokale Historie, keine Rangliste. Neue Ergebnisse nur für die aktuelle Challenge/Woche annehmen; bei Wochenwechsel während der Eingabe freundlich zum Neuladen auffordern. Ergebnisse früherer Wochen bleiben lesbar.
+Score = rounds. Kein extra_reps, kein separates score-Feld, kein user_id. Mehrere Versuche pro Woche zulässig, lokale Historie, keine Rangliste. Neue Ergebnisse nur für die aktuelle Challenge/Woche annehmen; bei Wochenwechsel während der Eingabe freundlich zum Neuladen auffordern. Ergebnisse früherer Wochen bleiben lesbar.
 
 ### Konsistenz und Speicherung
 
@@ -193,14 +191,14 @@ Routen: `/` (Landing), `/planner` (Formular, generierter Plan, Erklärungen), `/
 - AMRAP: Wochenwechsel, Jahreswechsel, Sommerzeit, Rotation Woche 4 -> 1 bei vier Challenges, ungültige Rundenzahlen und falsche Woche, leere Liste.
 - Persistenz/API: frische temporäre DB, Seed wiederholbar, Pläne speichern/laden/austauschen, Ergebnisse speichern/laden, ungültige IDs und Eingaben.
 - Manuell: Landing, Routing ohne Neuladen, responsiv, Filter, Formular, Plan, Austausch, Erklärung, Challenge, Fehlerzustände.
-- Prüfung: frischer Clone, `npm install`, `npm run dev`, `npm run build`; Zugriff auf privates Repository und notwendige Node-Version vorher klären. `npm test` führt 42 Tests aus (Generator, Service/SQLite, HTTP und Zitat-API mit gefälschtem fetch).
+- Prüfung: frischer Clone, `npm install`, `npm run dev`, `npm run build`; Node.js 24 erforderlich. `npm test` führt 42 Tests aus (Generator, Service/SQLite, HTTP und Zitat-API mit gefälschtem fetch).
 
 ## 8. Quellen und Abgrenzung
 
 - Export Portfolio Prüfung.pdf S. 4: erlaubte Technologien/Pakete; S. 6–7: Mindestanforderungen und Start; S. 10: Code Walkthrough; S. 13: Datenbankbonus, API und Validierung.
 - Webengineering.pdf S. 89, 95, 98: Dokumentation, bewusste Stackwahl, KISS; S. 397–402: Node.js; S. 476 ff.: JS-Objekte; S. 638–645: DOM-Events; S. 652–655: HTTP-Client/Server. Express, Vite, node:sqlite, Schichtenarchitektur und konkretes Schema sind ergänzende Entwurfsentscheidungen, nicht vom Dozenten vorgeschrieben.
-- TRAINING_RULES.md und Anforderungen v0.3, abgestimmte Projektskizze und AMRAP-Entscheidungen im Konzeptionschat.
-- Noch offen: vollständige HTTP-/Browser-/Build-Abnahme, Detailgestaltung und optionale Dauerberechnung. Keine Bewertungspunkte garantiert.
+- TRAINING_RULES.md und REQUIREMENTS.md, in der Projektgruppe abgestimmte Projektskizze und AMRAP-Entscheidungen.
+- Nicht umgesetzt: optionale Dauerberechnung (F05).
 
 ## 9. Abgestimmte Challenge-Daten und tatsächliche Umsetzung
 

@@ -8,7 +8,7 @@ Dieses Regelwerk beschreibt das bewusst vereinfachte fachliche Modell der Prüfu
 
 Ausschließlich Gym-Training. Der Nutzer wählt zuerst das Level, dann eine dafür zulässige Anzahl wöchentlicher Trainingstage und das Trainingsziel.
 
-| Level (technischer Schlüssel als Vorschlag) | Zulässige Tage |
+| Level (technischer Schlüssel) | Zulässige Tage |
 |---|---|
 | Anfänger (`BEGINNER`) | 2 |
 | Fortgeschritten (`INTERMEDIATE`) | 3, 4 |
