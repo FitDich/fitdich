@@ -31,49 +31,43 @@ export default function ExercisesPage() {
     }, []);
 
     const muscleGroups = [
-        ...new Set(exercises.map(exercise => exercise.muscleGroup))
+        ...new Set(exercises.map((exercise) => exercise.muscleGroup)),
     ];
 
-    const filteredExercises = exercises.filter(exercise =>
-        selectedMuscle === "all" ||
-        exercise.muscleGroup === selectedMuscle
+    const filteredExercises = exercises.filter(
+        (exercise) =>
+            selectedMuscle === "all" || exercise.muscleGroup === selectedMuscle,
     );
 
     return (
         <section className="exercises-page">
             <h1>Übungsbibliothek</h1>
 
-            <p>
-                Entdecke die Übungen für deinen FitDich-Trainingsplan.
-            </p>
+            <p>Entdecke die Übungen für deinen FitDich-Trainingsplan.</p>
 
             {status === "loading" && (
                 <p role="status">Übungen werden geladen ...</p>
             )}
 
             {status === "error" && (
-                <p role="alert">
-                    Die Übungen konnten nicht geladen werden.
-                </p>
+                <p role="alert">Die Übungen konnten nicht geladen werden.</p>
             )}
 
             {status === "ready" && (
                 <>
                     <div className="exercise-filter">
-                        <label htmlFor="muscleGroup">
-                            Muskelgruppe
-                        </label>
+                        <label htmlFor="muscleGroup">Muskelgruppe</label>
 
                         <select
                             id="muscleGroup"
                             value={selectedMuscle}
-                            onChange={event =>
+                            onChange={(event) =>
                                 setSelectedMuscle(event.target.value)
                             }
                         >
                             <option value="all">Alle</option>
 
-                            {muscleGroups.map(muscle => (
+                            {muscleGroups.map((muscle) => (
                                 <option key={muscle} value={muscle}>
                                     {muscle}
                                 </option>
@@ -88,7 +82,7 @@ export default function ExercisesPage() {
                     )}
 
                     <div className="exercise-grid">
-                        {filteredExercises.map(exercise => (
+                        {filteredExercises.map((exercise) => (
                             <ExerciseCard
                                 key={exercise.id}
                                 exercise={exercise}

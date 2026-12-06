@@ -28,7 +28,7 @@ Die folgenden Anforderungen sind interne Projektziele. Konkrete fachliche Regeln
 | F11 | AMRAP-Score | Nutzer geben ausschließlich vollständige Runden als nichtnegative Ganzzahl ein. Die Rundenzahl ist der Score; angebrochene Runden werden nicht berücksichtigt. Ungültige Werte werden abgewiesen. |
 | F12 | Ergebnis teilen | Challenge-Kennung, Bedingungen, Wochenkennung und Rundenzahl können als Text kopiert werden, damit Nutzer vergleichbare Ergebnisse privat teilen können. |
 | F13 | AMRAP-Ergebnisse speichern | Ergebnisse können einer konkreten Challenge und Kalenderwoche zugeordnet gespeichert werden. Eine lokale Ergebnishistorie je Challenge ist vorgesehen (Architekturvorschlag); mehrere Versuche zulassen, keine öffentliche Rangliste. |
-| F14 | Externe API | Entfällt auf Nutzerentscheidung vom 06.12.2026: Die externe Artikelsuche lieferte fachlich unpassende Treffer. Keine externe API als Produktziel. |
+| F14 | Externe API | Die Startseite zeigt einen Spruch des Tages von ZenQuotes (ohne API-Schlüssel), abgerufen über das Backend und einen Tag zwischengespeichert. Fällt die API aus, wird der Spruch ausgeblendet; die Kernfunktionen bleiben nutzbar. |
 
 ## 3. Geschäftsregeln
 
@@ -77,7 +77,7 @@ Keine Homegym-Planung, keine Benutzerauthentifizierung, keine Freundesverwaltung
 2. Optionale Trainingsdauer zurückgestellt.
 3. AMRAP-Pool vom Nutzer bestätigt; Bedingungen in SYSTEM.md und seedChallenges.js.
 4. Mehrere lokale Pläne und AMRAP-Historie je aktueller Challenge implementiert; Browserabnahme offen.
-5. Externe API bewusst aus dem Produktumfang entfernt; Bonusziel entfällt.
+5. Externe API als Spruch des Tages (ZenQuotes) umgesetzt; keine Kernfunktion hängt davon ab.
 6. Datenmodell und API in SYSTEM.md v0.4; vollständige HTTP- und Browserabnahme offen.
 7. Klärung, wie der Prüfungsrechner auf das Repository zugreifen kann.
 

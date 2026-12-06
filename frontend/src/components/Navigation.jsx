@@ -12,21 +12,13 @@ export default function Navigation() {
                     Startseite
                 </NavLink>
 
-                <NavLink to="/planner">
-                    Trainingsplanung
-                </NavLink>
+                <NavLink to="/planner">Trainingsplanung</NavLink>
 
-                <NavLink to="/exercises">
-                    Übungsbibliothek
-                </NavLink>
+                <NavLink to="/exercises">Übungsbibliothek</NavLink>
 
-                <NavLink to="/plans">
-                    Meine Trainingspläne
-                </NavLink>
+                <NavLink to="/plans">Meine Trainingspläne</NavLink>
 
-                <NavLink to="/challenge">
-                    Challenge
-                </NavLink>
+                <NavLink to="/challenge">Challenge</NavLink>
             </div>
         </nav>
     );

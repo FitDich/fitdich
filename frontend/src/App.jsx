@@ -17,35 +17,17 @@ export default function App() {
 
             <main className="app-content">
                 <Routes>
-                    <Route
-                        path="/"
-                        element={<HomePage />}
-                    />
+                    <Route path="/" element={<HomePage />} />
 
-                    <Route
-                        path="/planner"
-                        element={<PlannerPage />}
-                    />
+                    <Route path="/planner" element={<PlannerPage />} />
 
-                    <Route
-                        path="/exercises"
-                        element={<ExercisesPage />}
-                    />
+                    <Route path="/exercises" element={<ExercisesPage />} />
 
-                    <Route
-                        path="/plans"
-                        element={<PlansPage />}
-                    />
+                    <Route path="/plans" element={<PlansPage />} />
 
-                    <Route
-                        path="/challenge"
-                        element={<ChallengePage />}
-                    />
+                    <Route path="/challenge" element={<ChallengePage />} />
 
-                    <Route
-                        path="*"
-                        element={<h1>Seite nicht gefunden</h1>}
-                    />
+                    <Route path="*" element={<h1>Seite nicht gefunden</h1>} />
                 </Routes>
             </main>
         </BrowserRouter>

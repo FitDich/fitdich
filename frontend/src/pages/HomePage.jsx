@@ -1,6 +1,19 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router";
+import { getDailyQuote } from "../services/quoteApi.js";
 
 export default function HomePage() {
+    const [quote, setQuote] = useState(null);
+
+    useEffect(() => {
+        const controller = new AbortController();
+        // Ohne Spruch bleibt die Startseite vollständig nutzbar.
+        getDailyQuote(controller.signal)
+            .then(setQuote)
+            .catch(() => {});
+        return () => controller.abort();
+    }, []);
+
     return (
         <section className="home-page">
             <header className="home-hero">
@@ -15,9 +28,9 @@ export default function HomePage() {
                     <h2>Wissenschaft statt Broscience.</h2>
 
                     <p>
-                        Erstelle einen regelbasierten Trainingsplan,
-                        der zu deinem Fitnesslevel, deinem Trainingsziel
-                        und deinen verfügbaren Trainingstagen passt.
+                        Erstelle einen regelbasierten Trainingsplan, der zu
+                        deinem Fitnesslevel, deinem Trainingsziel und deinen
+                        verfügbaren Trainingstagen passt.
                     </p>
 
                     <Link to="/planner" className="primary-button">
@@ -26,46 +39,55 @@ export default function HomePage() {
                 </div>
             </header>
 
+            {quote && (
+                <figure className="home-quote">
+                    <blockquote>„{quote.text}“</blockquote>
+                    <figcaption>
+                        — {quote.author} · Spruch des Tages von{" "}
+                        <a
+                            href="https://zenquotes.io/"
+                            target="_blank"
+                            rel="noreferrer"
+                        >
+                            ZenQuotes
+                        </a>
+                    </figcaption>
+                </figure>
+            )}
+
             <section className="home-features">
                 <article className="feature-card">
                     <h2>Trainingsplanung</h2>
 
                     <p>
-                        Erstelle deinen persönlichen Trainingsplan
-                        auf Grundlage festgelegter Trainingsregeln
-                        und erfahre, warum dein Plan so aufgebaut ist.
+                        Erstelle deinen persönlichen Trainingsplan auf Grundlage
+                        festgelegter Trainingsregeln und erfahre, warum dein
+                        Plan so aufgebaut ist.
                     </p>
 
-                    <Link to="/planner">
-                        Zur Trainingsplanung
-                    </Link>
+                    <Link to="/planner">Zur Trainingsplanung</Link>
                 </article>
 
                 <article className="feature-card">
                     <h2>Übungsbibliothek</h2>
 
                     <p>
-                        Entdecke verschiedene Fitnessübungen
-                        und filtere sie nach Muskelgruppen.
+                        Entdecke verschiedene Fitnessübungen und filtere sie
+                        nach Muskelgruppen.
                     </p>
 
-                    <Link to="/exercises">
-                        Zur Übungsbibliothek
-                    </Link>
+                    <Link to="/exercises">Zur Übungsbibliothek</Link>
                 </article>
 
                 <article className="feature-card">
                     <h2>AMRAP-Challenge</h2>
 
                     <p>
-                        Stelle dich einer wöchentlichen
-                        Fitness-Challenge und vergleiche deine
-                        Ergebnisse privat mit deinen Freunden.
+                        Stelle dich einer wöchentlichen Fitness-Challenge und
+                        vergleiche deine Ergebnisse privat mit deinen Freunden.
                     </p>
 
-                    <Link to="/challenge">
-                        Zur Challenge
-                    </Link>
+                    <Link to="/challenge">Zur Challenge</Link>
                 </article>
             </section>
 
@@ -80,9 +102,8 @@ export default function HomePage() {
                 </ol>
 
                 <p>
-                    FitDich verwendet ein vereinfachtes,
-                    regelbasiertes Trainingsmodell für das
-                    Training im Fitnessstudio.
+                    FitDich verwendet ein vereinfachtes, regelbasiertes
+                    Trainingsmodell für das Training im Fitnessstudio.
                 </p>
             </section>
         </section>

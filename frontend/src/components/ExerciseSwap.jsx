@@ -19,7 +19,9 @@ export default function ExerciseSwap({ exercise, onReplace, disabled }) {
     }
 
     function selectAlternative(event) {
-        const next = alternatives.find(e => e.id === Number(event.target.value));
+        const next = alternatives.find(
+            (e) => e.id === Number(event.target.value),
+        );
         if (next) {
             onReplace(next);
             setAlternatives(null);
@@ -47,12 +49,18 @@ export default function ExerciseSwap({ exercise, onReplace, disabled }) {
                     onChange={selectAlternative}
                 >
                     <option value="">Alternative wählen</option>
-                    {alternatives.map(e => (
-                        <option key={e.id} value={e.id}>{e.name}</option>
+                    {alternatives.map((e) => (
+                        <option key={e.id} value={e.id}>
+                            {e.name}
+                        </option>
                     ))}
                 </select>
             )}
-            {error && <p role="alert" className="planner-error">{error}</p>}
+            {error && (
+                <p role="alert" className="planner-error">
+                    {error}
+                </p>
+            )}
         </div>
     );
 }

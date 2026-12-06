@@ -2,7 +2,7 @@
 
 Version 0.4 – Implementierungskandidat, 06.12.2026
 
-Verbindliche Produkt- und Trainingsregeln: REQUIREMENTS.md (v0.5), TRAINING_RULES.md (v1.0). Dieses Dokument konkretisiert sie technisch. Die beschriebenen Kernverträge sind im Quellcode umgesetzt. Die vollständige HTTP-, Browser- und Build-Abnahme ist offen; siehe PROGRESS.md.
+Verbindliche Produkt- und Trainingsregeln: REQUIREMENTS.md (v0.5), TRAINING_RULES.md (v1.0). Dieses Dokument konkretisiert sie technisch. Die beschriebenen Kernverträge sind im Quellcode umgesetzt.
 
 ## 1. Technologie und Laufzeit
 
@@ -42,7 +42,6 @@ fitdich/
   REQUIREMENTS.md
   TRAINING_RULES.md
   SYSTEM.md
-  PROGRESS.md
 ```
 
 Routes definieren HTTP-Pfade und Methoden; Controller nehmen Requests entgegen, validieren deren Form und erzeugen Responses; Services wenden fachliche Regeln an und validieren fachliche Zusammenhänge; Repositories kapseln SQL. Bei kleinen Endpunkten dürfen Route und Controller in einem Modul liegen. `trainingRules.js` enthält die zentralen Trainingsregeln. Übungsstammdaten und AMRAP-Pool sind versionierte Seed-Daten.
@@ -160,7 +159,7 @@ Score = rounds. Kein extra_reps, kein separates score-Feld, kein user_id. Mehrer
 - ExerciseService: GYM-Katalog, Muskelgruppenfilter (Frontend darf die kleine Liste lokal filtern), Alternativen derselben Äquivalenzgruppe ohne Ausgangsübung. Kein Austausch für AMRAP.
 - TrainingPlanService: TRAINING_RULES.md anwenden. 15 gültige Level/Tage/Ziel-Kombinationen; Standardübung pro Kategorie; feste Reihenfolge; drei Sätze je Übung. Erklärungstexte passend zu den tatsächlich angewandten Regeln. Generierung zunächst ohne Persistenz. Keine Dauerberechnung in erster Version.
 - ChallengeService: Pool nach rotation_order sortieren; Montag 00:00 in Europe/Berlin als Wechsel. Referenzmontag 2026-11-30. Zahl der seitdem vergangenen Kalenderwochen aus lokalen Kalenderdaten bestimmen, nicht aus 7*24 Stunden tatsächlicher Zeit (Sommerzeit). Index = elapsedWeeks % pool.length; bei negativen Werten normalisieren. Leerer Pool: definierter Fehler/Leerzustand. Beim Teilen Name, Dauer, Workout-Kennung/Bedingungen, Wochenbeginn, vollständige Runden ausgeben.
-- Externe API entfällt (F14); Übungsbeschreibungen stammen aus lokalen Stammdaten.
+- QuoteService (F14): ruft den Spruch des Tages von ZenQuotes ab (Timeout 3 s), speichert ihn einen Tag im Speicher und liefert bei Ausfall 503 bzw. bei ungültiger Antwort 502. Übungsbeschreibungen stammen weiterhin aus lokalen Stammdaten.
 
 ## 5. REST-API (implementierter Vertrag)
 
@@ -176,6 +175,7 @@ Score = rounds. Kein extra_reps, kein separates score-Feld, kein user_id. Mehrer
 | GET /api/challenges/current | – | 200, Challenge mit weekStart und geordneten Übungen |
 | POST /api/challenges/:id/results | weekStart, rounds | 201, gespeichertes Ergebnis |
 | GET /api/challenges/:id/results | – | 200, lokale Historie dieser Challenge |
+| GET /api/quote | – | 200, `{ text, author }` (Spruch des Tages von ZenQuotes); 503, wenn die API nicht erreichbar ist |
 
 Beispiel Generierungsanfrage: `{ "level": "BEGINNER", "daysPerWeek": 2, "goal": "HYPERTROPHY" }`.
 
@@ -193,7 +193,7 @@ Routen: `/` (Landing), `/planner` (Formular, generierter Plan, Erklärungen), `/
 - AMRAP: Wochenwechsel, Jahreswechsel, Sommerzeit, Rotation Woche 4 -> 1 bei vier Challenges, ungültige Rundenzahlen und falsche Woche, leere Liste.
 - Persistenz/API: frische temporäre DB, Seed wiederholbar, Pläne speichern/laden/austauschen, Ergebnisse speichern/laden, ungültige IDs und Eingaben.
 - Manuell: Landing, Routing ohne Neuladen, responsiv, Filter, Formular, Plan, Austausch, Erklärung, Challenge, Fehlerzustände.
-- Prüfung: frischer Clone, `npm install`, `npm run dev`, `npm run build`; Zugriff auf privates Repository und notwendige Node-Version vorher klären. 35 Generator-/Service-/SQLite-Tests nach Entfernung der externen API ausgeführt und bestanden. Drei zusätzliche HTTP-Tests sind enthalten und lokal mit installierten npm-Paketen auszuführen.
+- Prüfung: frischer Clone, `npm install`, `npm run dev`, `npm run build`; Zugriff auf privates Repository und notwendige Node-Version vorher klären. `npm test` führt 42 Tests aus (Generator, Service/SQLite, HTTP und Zitat-API mit gefälschtem fetch).
 
 ## 8. Quellen und Abgrenzung
 
@@ -215,6 +215,6 @@ Cindy ist ein CrossFit-Benchmark, die anderen drei sind eigene abgestimmte Varia
 
 Umsetzung: `database.js` initialisiert `schema.js` (alle sieben Tabellen), `seedExercises.js` (inklusive Beschreibungen mit stabilen IDs) und `seedChallenges.js`. Repositories kapseln SQL; `transaction.js` kapselt synchrone Transaktionen; `errors.js` enthält die gemeinsamen Fehlertypen. `planPersistenceService.js` ergänzt die Kennzahlen bei gespeicherten Plänen und prüft die Austauschgruppen beim Speichern und Aktualisieren. `challengeService.js` berechnet die Rotation mit lokalen Kalenderdaten. `server.js` stellt alle API-Routen und den SPA-Fallback bereit. `EditableTrainingPlan.jsx` kapselt Übungstausch und Speicherung für Planner und PlansPage; die API-Schicht liegt in `frontend/src/services/` (gemeinsamer HTTP-Client `api.js`, fachspezifische Module für Übungen, Trainingspläne und Challenges). Die Historie zeigt die Ergebnisse aller gespeicherten Wochen der aktuell angezeigten Challenge. Eine Auswahl anderer Challenge-Historien außerhalb ihrer Rotationswoche ist nicht umgesetzt.
 
-Die externe Artikelsuche wurde auf Nutzerentscheidung entfernt; interne REST-API und lokale Übungsbeschreibungen bleiben bestehen.
+Externe API: Spruch des Tages von ZenQuotes über `quoteService.js` und `GET /api/quote`; die Startseite blendet ihn bei einem Fehler aus.
 
 `FITDICH_DB_PATH` kann für Tests eine alternative Datenbankdatei oder `:memory:` angeben. Ohne diese Variable bleibt der bestehende lokale SQLite-Pfad unverändert. Kein Austausch von Nutzerdaten beim Seed.

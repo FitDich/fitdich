@@ -27,7 +27,7 @@ npm start
 
 Vor `npm start` den Entwicklungsserver mit Ctrl+C beenden. Im Produktionsbetrieb ist die Anwendung unter http://127.0.0.1:3000 erreichbar; Express liefert den gebauten SPA-Code einschließlich direkter Routen wie `/planner` aus. Ein Build ist vor dem ersten Produktionsstart notwendig. Zum Beenden Ctrl+C.
 
-`npm test` enthält 24 Generator-, 12 Service-/SQLite- und 3 HTTP-Integrationstests (39 Tests erwartet). Die Tests benutzen eigene temporäre Datenbanken. Nach dem Refactoring wurden 36 Tests ohne externe npm-Abhängigkeiten erfolgreich ausgeführt; die HTTP-Tests, der Build und der Browser müssen nach Installation lokal abgenommen werden (siehe PROGRESS.md).
+`npm test` enthält 24 Generator-, 12 Service-/SQLite- und 3 HTTP-Integrationstests sowie 3 Tests für die Zitat-API (42 Tests erwartet; die Zitat-Tests laufen ohne Internet). Die Tests benutzen eigene temporäre Datenbanken.
 
 ## Funktionen
 
@@ -36,6 +36,7 @@ Vor `npm start` den Entwicklungsserver mit Ctrl+C beenden. Im Produktionsbetrieb
 - **Meine Trainingspläne:** Mehrere Pläne laden, ändern und erneut speichern.
 - **Übungsbibliothek:** 34 Gym-Übungen mit lokalen Beschreibungen nach Muskelgruppe filtern. Keine externe Artikelsuche.
 - **AMRAP:** Cindy (20 Minuten), Full Body Burn (15), Explosive Power (12), Core & Conditioning (15). Automatische Rotation ab Montag 30.11.2026, jeweils Montag 00:00 Uhr Europe/Berlin. Nur vollständige Runden erfassen. Mehrere Versuche und Historie je aktuell angezeigter Challenge; privates Teilen als Text. Cindy ist ein CrossFit-Benchmark, die übrigen Workouts sind FitDich-Varianten.
+- **Spruch des Tages (externe API):** Die Startseite zeigt einen Motivationsspruch von [ZenQuotes](https://zenquotes.io/). Das Backend ruft die API ohne Schlüssel ab und speichert den Spruch einen Tag zwischen. Ist die API nicht erreichbar, wird der Spruch ausgeblendet; alle anderen Funktionen bleiben nutzbar.
 
 ## Daten und Architektur
 
@@ -60,8 +61,7 @@ fitdich/
 ├── vite.config.js
 ├── REQUIREMENTS.md
 ├── TRAINING_RULES.md
-├── SYSTEM.md
-└── PROGRESS.md
+└── SYSTEM.md
 ```
 
 React sendet HTTP/JSON-Anfragen an Express; die Geschäftslogik liegt im Backend, SQL in den Repositories. 
