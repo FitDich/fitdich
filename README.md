@@ -64,15 +64,4 @@ fitdich/
 └── PROGRESS.md
 ```
 
-React sendet HTTP/JSON-Anfragen an Express; die Geschäftslogik liegt im Backend, SQL in den Repositories. `TRAINING_RULES.md` ist fachliche Referenz, `SYSTEM.md` beschreibt Architektur/API, `PROGRESS.md` dokumentiert Abnahme und offene Punkte.
-
-## Review-Kurztest
-
-1. Startseite, alle Navigationseinträge, Übungsfilter und responsive Darstellung testen.
-2. Anfänger/2/Hypertrophie: Montag und Freitag, 16 Übungseinträge, 48 Sätze, 480–576 Wiederholungen. Bei Levelwechsel darf alter Plan nicht angezeigt werden.
-3. Bankdrücken gegen Brustpresse tauschen, speichern, laden, gegen Kurzhantel-Bankdrücken tauschen und erneut speichern. Reload und Backend-Neustart: Plan bleibt erhalten. Hyperextensions: keine Alternative.
-4. Challenge: gültiges Ergebnis (auch 0), negative/gebrochene Rundenzahl ablehnen, zwei Versuche speichern, Text kopieren. Rotation ist automatisiert getestet.
-5. Übungsbibliothek: Filter und lokale Übungsbeschreibungen prüfen. Keine externen Artikellinks.
-6. `npm test` und `npm run build` erfolgreich? Produktionsstart und frischen Clone prüfen. Erst dann final abnehmen.
-
-FitDich ist eine vereinfachte studentische Prüfungsanwendung, keine individuelle gesundheitliche Beratung. Keine öffentliche Rangliste, keine Konten, keine Trainingsdauerberechnung. Die Prüfungsbewertung wird nicht garantiert.
+React sendet HTTP/JSON-Anfragen an Express; die Geschäftslogik liegt im Backend, SQL in den Repositories. 
