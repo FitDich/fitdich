@@ -4,19 +4,26 @@ export default function HomePage() {
     return (
         <section className="home-page">
             <header className="home-hero">
-                <h1>FitDich</h1>
+                <img
+                    className="home-hero-image"
+                    src="/hero-fitness.webp"
+                    alt=""
+                />
 
-                <h2>Wissenschaft statt Broscience</h2>
+                <div className="home-hero-content">
+                    <h1>FitDich</h1>
+                    <h2>Wissenschaft statt Broscience.</h2>
 
-                <p>
-                    Erstelle einen regelbasierten Trainingsplan,
-                    der zu deinem Fitnesslevel, deinem Trainingsziel
-                    und deinen verfügbaren Trainingstagen passt.
-                </p>
+                    <p>
+                        Erstelle einen regelbasierten Trainingsplan,
+                        der zu deinem Fitnesslevel, deinem Trainingsziel
+                        und deinen verfügbaren Trainingstagen passt.
+                    </p>
 
-                <Link to="/planner" className="primary-button">
-                    Trainingsplan erstellen
-                </Link>
+                    <Link to="/planner" className="primary-button">
+                        Trainingsplan erstellen
+                    </Link>
+                </div>
             </header>
 
             <section className="home-features">

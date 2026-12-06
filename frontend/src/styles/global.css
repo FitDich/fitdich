@@ -1,31 +1,73 @@
-/* Allgemeine Gestaltung */
+/* Gemeinsame Farben für alle Seiten */
+:root {
+    color-scheme: dark;
+    --background: #101015;
+    --surface: #1c1923;
+    --surface-alt: #25212e;
+    --border: #41394d;
+    --text: #f5f1f8;
+    --muted: #c9c1d1;
+    --accent: #f58bb5;
+    --accent-warm: #ffad79;
+    --accent-purple: #c6a2ff;
+    --action: linear-gradient(110deg, #ed86b8, #ffae79);
+    --action-text: #211322;
+}
 
 body {
     margin: 0;
     font-family: Arial, Helvetica, sans-serif;
-    background-color: #f5f6f7;
-    color: #222222;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+h1, h2, h3 {
+    line-height: 1.25;
+}
+
+a {
+    color: var(--accent);
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent-purple);
+    outline-offset: 3px;
+}
+
+select, input, textarea {
+    font: inherit;
+    color: var(--text);
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+select option {
+    background: var(--surface-alt);
+    color: var(--text);
 }
 
 /* Navigation */
-
 .navigation {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 2rem;
-
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
     padding: 1rem 2rem;
-    background-color: #1c2520;
+    background: #17141e;
+    border-bottom: 1px solid var(--border);
 }
 
 .navigation a {
-    color: #ffffff;
+    color: var(--muted);
     text-decoration: none;
 }
 
-.navigation-brand {
-    font-size: 1.5rem;
+.navigation .navigation-brand {
+    color: var(--accent-warm);
+    font-size: 1.6rem;
     font-weight: bold;
 }
 
@@ -33,16 +75,21 @@ body {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 1.5rem;
+    gap: .75rem 1.5rem;
+}
+
+.navigation-links a {
+    padding: .3rem 0;
+    border-bottom: 2px solid transparent;
 }
 
 .navigation-links a:hover,
 .navigation-links a.active {
-    color: #90d9a5;
+    color: var(--accent);
+    border-bottom-color: var(--accent);
 }
 
 /* Allgemeiner Seiteninhalt */
-
 .app-content {
     max-width: 1200px;
     margin: 0 auto;
@@ -50,100 +97,148 @@ body {
     box-sizing: border-box;
 }
 
-/* Landing Page */
-
+/* Startseite: ein lokales Bild, ein dezenter Farbverlauf */
 .home-hero {
-    padding: 4rem 1rem;
-    text-align: center;
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 440px;
+    padding: 3rem;
+    box-sizing: border-box;
+    overflow: hidden;
+    isolation: isolate;
+    background: #14111b;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+}
+
+.home-hero-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right top;
+    z-index: -2;
+}
+
+.home-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(13, 11, 18, .98) 0%,
+        rgba(13, 11, 18, .88) 35%, rgba(13, 11, 18, .18) 75%);
+    z-index: -1;
+}
+
+.home-hero-content {
+    max-width: 470px;
+    min-width: 0;
 }
 
 .home-hero h1 {
-    margin: 0;
-    font-size: 3.5rem;
-    color: #23734d;
+    margin: 0 0 .75rem;
+    color: var(--accent-warm);
+    font-size: clamp(2.8rem, 6vw, 4.5rem);
+    letter-spacing: -.04em;
 }
 
 .home-hero h2 {
-    font-size: 1.75rem;
+    margin: 0;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
 }
 
 .home-hero p {
-    max-width: 650px;
-    margin: 1.5rem auto;
+    max-width: 380px;
+    margin: 1.2rem 0 1.6rem;
+    color: var(--muted);
     line-height: 1.6;
 }
 
 .primary-button {
     display: inline-block;
-    padding: 1rem 1.5rem;
-
-    background-color: #23734d;
-    color: #ffffff;
+    padding: .85rem 1.3rem;
+    background: var(--action);
+    color: var(--action-text);
     text-decoration: none;
     font-weight: bold;
-
-    border-radius: 6px;
+    border-radius: 7px;
 }
 
 .primary-button:hover {
-    background-color: #185c3c;
+    filter: brightness(1.08);
 }
 
 /* Funktionsübersicht */
-
 .home-features {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.5rem;
+    gap: 1rem;
 }
 
 .feature-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
     padding: 1.5rem;
-    background-color: #ffffff;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
 
-    border: 1px solid #dddddd;
-    border-radius: 8px;
+.feature-card:hover {
+    border-color: var(--accent-purple);
 }
 
 .feature-card h2 {
-    margin-top: 0;
+    margin: 0;
+    font-size: 1.2rem;
 }
 
 .feature-card p {
+    color: var(--muted);
     line-height: 1.6;
+    flex: 1;
 }
 
 .feature-card a {
-    color: #23734d;
     font-weight: bold;
+    text-underline-offset: 3px;
 }
 
-/* Bedienungsanleitung */
-
 .home-information {
-    margin-top: 3rem;
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.home-information h2 {
+    margin-top: 0;
 }
 
 .home-information li {
-    margin-bottom: 0.75rem;
+    margin-bottom: .5rem;
 }
 
 .home-information p {
-    line-height: 1.6;
+    margin-bottom: 0;
+    color: var(--muted);
 }
 
-/* Mobile Darstellung */
-
+/* Mobile Darstellung: Bild und Text übereinander statt überlagert */
 @media (max-width: 768px) {
     .navigation {
-        flex-direction: column;
         align-items: flex-start;
-        gap: 1rem;
         padding: 1rem;
+        flex-direction: column;
     }
 
     .navigation-links {
-        gap: 1rem;
+        gap: .6rem 1rem;
     }
 
     .app-content {
@@ -151,11 +246,24 @@ body {
     }
 
     .home-hero {
-        padding: 2rem 0;
+        display: block;
+        min-height: 0;
+        padding: 0;
     }
 
-    .home-hero h1 {
-        font-size: 2.5rem;
+    .home-hero-image {
+        position: static;
+        display: block;
+        height: clamp(180px, 42vw, 300px);
+        object-position: right 25%;
+    }
+
+    .home-hero::before {
+        display: none;
+    }
+
+    .home-hero-content {
+        padding: 1.25rem;
     }
 
     .home-features {

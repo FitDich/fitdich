@@ -1,7 +1,7 @@
 .exercises-page {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 24px;
+    padding: 0;
     font-family: Arial, sans-serif;
 }
 
@@ -20,7 +20,7 @@
 .exercise-filter select {
     padding: 10px;
     font-size: 16px;
-    border: 1px solid #cccccc;
+    border: 1px solid var(--border);
     border-radius: 6px;
 }
 
@@ -33,10 +33,10 @@
 
 .exercise-card {
     padding: 20px;
-    border: 1px solid #dddddd;
+    border: 1px solid var(--border);
     border-radius: 10px;
-    background-color: #ffffff;
-    color: #222222;
+    background-color: var(--surface);
+    color: var(--text);
 }
 
 .exercise-card h2 {
@@ -48,6 +48,15 @@
     display: inline-block;
     padding: 5px 10px;
     border-radius: 6px;
-    background-color: #eeeeee;
+    background-color: var(--surface-alt);
     font-size: 13px;
+}
+
+.exercise-type {
+    color: var(--accent-purple);
+}
+
+.exercise-card p {
+    color: var(--muted);
+    line-height: 1.6;
 }
