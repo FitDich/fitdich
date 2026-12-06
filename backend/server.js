@@ -17,6 +17,7 @@ import {
     challengeResults,
     recordResult,
 } from "./services/challengeService.js";
+import { getDailyQuote } from "./services/quoteService.js";
 import { HttpError, ValidationError, parseId } from "./services/errors.js";
 
 export const app = express();
@@ -50,6 +51,8 @@ app.get("/api/challenges/:id/results", (req, res) =>
 app.post("/api/challenges/:id/results", (req, res) =>
     res.status(201).json(recordResult(parseId(req.params.id), req.body)),
 );
+
+app.get("/api/quote", async (req, res) => res.json(await getDailyQuote()));
 
 // API-Fehler dürfen nie den SPA-Fallback auslösen.
 app.use("/api", (req, res) =>

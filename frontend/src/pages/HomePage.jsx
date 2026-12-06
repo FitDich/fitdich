@@ -1,6 +1,19 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router";
+import { getDailyQuote } from "../services/quoteApi.js";
 
 export default function HomePage() {
+    const [quote, setQuote] = useState(null);
+
+    useEffect(() => {
+        const controller = new AbortController();
+        // Ohne Spruch bleibt die Startseite vollständig nutzbar.
+        getDailyQuote(controller.signal)
+            .then(setQuote)
+            .catch(() => {});
+        return () => controller.abort();
+    }, []);
+
     return (
         <section className="home-page">
             <header className="home-hero">
@@ -25,6 +38,22 @@ export default function HomePage() {
                     </Link>
                 </div>
             </header>
+
+            {quote && (
+                <figure className="home-quote">
+                    <blockquote>„{quote.text}“</blockquote>
+                    <figcaption>
+                        — {quote.author} · Spruch des Tages von{" "}
+                        <a
+                            href="https://zenquotes.io/"
+                            target="_blank"
+                            rel="noreferrer"
+                        >
+                            ZenQuotes
+                        </a>
+                    </figcaption>
+                </figure>
+            )}
 
             <section className="home-features">
                 <article className="feature-card">
