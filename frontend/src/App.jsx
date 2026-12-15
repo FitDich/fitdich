@@ -10,6 +10,11 @@ import ChallengePage from "./pages/ChallengePage.jsx";
 
 import "./styles/global.css";
 
+/**
+ * Wurzel-Komponente: Router, Navigation und die Zuordnung URL → Seite.
+ * Nur die Seite, deren path zur aktuellen URL passt, wird gerendert.
+ * @returns {JSX.Element}
+ */
 export default function App() {
     return (
         <BrowserRouter>

@@ -2,6 +2,14 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { getDailyQuote } from "../services/quoteApi.js";
 
+/** @typedef {import("../../../types.js").Quote} Quote */
+
+/**
+ * Startseite (Landing Page). Lädt einmalig den Spruch des Tages (useEffect mit []).
+ * Fällt die API aus, wird der Spruch einfach nicht angezeigt.
+ * State: quote ({?Quote}).
+ * @returns {JSX.Element}
+ */
 export default function HomePage() {
     const [quote, setQuote] = useState(null);
 

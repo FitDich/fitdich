@@ -7,6 +7,18 @@ import {
 
 import { ValidationError } from "./errors.js";
 
+/** @typedef {import("../../types.js").Exercise} Exercise */
+/** @typedef {import("../../types.js").GenerateInput} GenerateInput */
+/** @typedef {import("../../types.js").TrainingDay} TrainingDay */
+/** @typedef {import("../../types.js").Metrics} Metrics */
+/** @typedef {import("../../types.js").Plan} Plan */
+
+/**
+ * Prüft die Formulareingaben im Backend – unabhängig von der Prüfung im Frontend.
+ * @param {unknown} input  req.body, also beliebige Daten
+ * @returns {void}
+ * @throws {ValidationError} bei fehlendem Objekt, unbekanntem Level/Ziel oder unzulässigen Tagen (→ 400)
+ */
 export function validateInput(input) {
     if (!input || typeof input !== "object") {
         throw new ValidationError("Trainingsdaten fehlen.");
@@ -35,6 +47,13 @@ export function validateInput(input) {
     }
 }
 
+/**
+ * Sucht die Standardübung (isDefault) einer Äquivalenzgruppe.
+ * @param {Exercise[]} exercises       Übungskatalog
+ * @param {string}     equivalenceGroup z. B. "Beine_2"
+ * @returns {Exercise} z. B. Kreuzheben (19)
+ * @throws {Error} wenn es keine oder mehrere gibt (Konfigurationsfehler → 500)
+ */
 function findDefaultExercise(exercises, equivalenceGroup) {
     const matches = exercises.filter(
         (exercise) =>
@@ -52,6 +71,11 @@ function findDefaultExercise(exercises, equivalenceGroup) {
     return matches[0];
 }
 
+/**
+ * Zählt Übungen, Sätze und Wiederholungen über die ganze Woche.
+ * @param {TrainingDay[]} days
+ * @returns {Metrics} z. B. { exerciseCount: 16, totalSets: 48, repsMin: 480, repsMax: 576 }
+ */
 export function calculateMetrics(days) {
     let exerciseCount = 0;
     let totalSets = 0;
@@ -75,6 +99,12 @@ export function calculateMetrics(days) {
     };
 }
 
+/**
+ * Erzeugt die Erklärtexte („Warum ist dein Plan so aufgebaut?“) passend zu Level, Tagen und Ziel.
+ * @param {GenerateInput} input
+ * @param {Metrics}       metrics
+ * @returns {string[]} 8 oder 9 Sätze
+ */
 function createExplanations(input, metrics) {
     const { level, daysPerWeek, goal } = input;
     const parameters = GOAL_PARAMETERS[goal];
@@ -131,6 +161,15 @@ function createExplanations(input, metrics) {
     return explanations;
 }
 
+/**
+ * Erzeugt einen Trainingsplan nach den Regeln aus trainingRules.js. Liest nur, speichert nichts.
+ * Ablauf: validateInput → WEEK_TEMPLATES[daysPerWeek] → je Tag EXERCISE_TEMPLATES[template]
+ * → je Gruppe findDefaultExercise → PlanEntry mit GOAL_PARAMETERS[goal].
+ * @param {GenerateInput} input      z. B. { level: "BEGINNER", daysPerWeek: 2, goal: "HYPERTROPHY" }
+ * @param {Exercise[]}    exercises  Katalog aus findAllGymExercises()
+ * @returns {Plan} Plan OHNE ids
+ * @throws {ValidationError} bei ungültiger Eingabe (→ 400)
+ */
 export function generateTrainingPlan(input, exercises) {
     validateInput(input);
 

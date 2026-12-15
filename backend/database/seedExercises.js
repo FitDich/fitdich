@@ -296,6 +296,12 @@ const exercises = [
     ],
 ];
 
+/**
+ * Fügt die 34 Gym-Übungen (IDs 1–34) als Stammdaten ein.
+ * Wiederholbar: ON CONFLICT(id) überschreibt nichts außer einer fehlenden Beschreibung.
+ * Feste IDs halten gespeicherte Pläne gültig (exerciseId 19 ist immer Kreuzheben).
+ * @param {import("node:sqlite").DatabaseSync} db
+ */
 export function seedExercises(db) {
     const insert = db.prepare(`
         INSERT INTO exercises (

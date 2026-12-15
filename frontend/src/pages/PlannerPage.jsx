@@ -3,6 +3,10 @@ import EditableTrainingPlan from "../components/EditableTrainingPlan.jsx";
 import { generateTrainingPlan } from "../services/trainingPlanApi.js";
 import "./PlannerPage.css";
 
+/** @typedef {import("../../../types.js").Plan} Plan */
+/** @typedef {import("../../../types.js").Level} Level */
+/** @typedef {import("../../../types.js").Goal} Goal */
+
 const LEVELS = {
     BEGINNER: { label: "Anfänger", days: [2] },
     INTERMEDIATE: { label: "Fortgeschritten", days: [3, 4] },
@@ -14,6 +18,12 @@ const GOALS = {
     ENDURANCE: "Kraftausdauer",
 };
 
+/**
+ * Anamnesebogen + generierter Plan. Besitzt den State `plan` (State Hoisting nach unten über Props).
+ * State: level, daysPerWeek (String!), goal, plan, loading, error.
+ * Abgeleitet: allowedDays = LEVELS[level]?.days ?? [].
+ * @returns {JSX.Element}
+ */
 export default function PlannerPage() {
     const [level, setLevel] = useState("");
     const [daysPerWeek, setDaysPerWeek] = useState("");
@@ -23,11 +33,21 @@ export default function PlannerPage() {
     const [error, setError] = useState("");
     const allowedDays = LEVELS[level]?.days ?? [];
 
+    /**
+     * Entfernt alten Plan und Fehlermeldung (bei jeder Eingabeänderung und beim Absenden).
+     * @returns {void}
+     */
     function clearResult() {
         setPlan(null);
         setError("");
     }
 
+    /**
+     * Absenden des Formulars: preventDefault (kein Neuladen), Eingaben prüfen,
+     * daysPerWeek in eine Zahl umwandeln, Plan beim Backend erzeugen lassen und in den State setzen.
+     * @param {import("react").FormEvent<HTMLFormElement>} event
+     * @returns {Promise<void>}
+     */
     async function handleSubmit(event) {
         event.preventDefault();
         if (loading) return;

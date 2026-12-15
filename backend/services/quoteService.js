@@ -1,5 +1,7 @@
 import { HttpError } from "./errors.js";
 
+/** @typedef {import("../../types.js").Quote} Quote */
+
 // Externe API: Spruch des Tages von ZenQuotes (ohne API-Schlüssel).
 const QUOTE_URL = "https://zenquotes.io/api/today";
 const TIMEOUT_MS = 3000;
@@ -7,6 +9,13 @@ const TIMEOUT_MS = 3000;
 // Ein Spruch pro Tag reicht; spart Anfragen an das begrenzte API-Kontingent.
 let cache = null;
 
+/**
+ * Holt den Spruch des Tages von ZenQuotes (ohne API-Schlüssel) und speichert ihn einen Tag im Speicher.
+ * @param {typeof fetch} [fetchFn]  Standard: fetch (Parameter nur für Tests)
+ * @param {string}       [today]    Datum als "YYYY-MM-DD" (Cache-Schlüssel)
+ * @returns {Promise<Quote>}
+ * @throws {HttpError} 503 (API nicht erreichbar, Timeout 3 s) oder 502 (ungültige Antwort)
+ */
 export async function getDailyQuote(
     fetchFn = fetch,
     today = new Date().toISOString().slice(0, 10),

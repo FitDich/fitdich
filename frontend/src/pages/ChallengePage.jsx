@@ -6,6 +6,15 @@ import {
 } from "../services/challengeApi.js";
 import "./PlannerPage.css";
 
+/** @typedef {import("../../../types.js").Challenge} Challenge */
+/** @typedef {import("../../../types.js").ChallengeResult} ChallengeResult */
+
+/**
+ * Baut den Text für „Ergebnis kopieren“ (Challenge, Woche, Übungen, Score).
+ * @param {Challenge}       challenge
+ * @param {ChallengeResult} result
+ * @returns {string}
+ */
 function shareText(challenge, result) {
     const exercises = challenge.exercises
         .map((exercise) =>
@@ -15,6 +24,11 @@ function shareText(challenge, result) {
     return `FitDich AMRAP #${challenge.id} – ${challenge.name}\nWoche ab ${result.weekStart} (Europe/Berlin)\n${challenge.durationSeconds / 60} Minuten\n${exercises}\nScore: ${result.rounds} vollständige Runden`;
 }
 
+/**
+ * Wöchentliche AMRAP-Challenge: anzeigen, Runden eintragen, Historie, Ergebnis kopieren.
+ * State: challenge, results, rounds (String!), loading, saving, error, message, historyError.
+ * @returns {JSX.Element}
+ */
 export default function ChallengePage() {
     const [challenge, setChallenge] = useState(null);
     const [results, setResults] = useState([]);
@@ -27,6 +41,10 @@ export default function ChallengePage() {
 
     useEffect(() => {
         const controller = new AbortController();
+        /**
+         * Lädt beim ersten Rendern die aktuelle Challenge und danach deren Historie.
+         * @returns {Promise<void>}
+         */
         async function load() {
             try {
                 const current = await getCurrentChallenge(controller.signal);
@@ -52,6 +70,11 @@ export default function ChallengePage() {
         return () => controller.abort();
     }, []);
 
+    /**
+     * Absenden: preventDefault, Runden prüfen (ganze Zahl ≥ 0), speichern, neues Ergebnis vorne einfügen.
+     * @param {import("react").FormEvent<HTMLFormElement>} event
+     * @returns {Promise<void>}
+     */
     async function submit(event) {
         event.preventDefault();
         setError("");
@@ -77,6 +100,11 @@ export default function ChallengePage() {
         }
     }
 
+    /**
+     * Kopiert den Share-Text in die Zwischenablage (navigator.clipboard).
+     * @param {ChallengeResult} result
+     * @returns {Promise<void>}
+     */
     async function copy(result) {
         const text = shareText(challenge, result);
         setMessage("");

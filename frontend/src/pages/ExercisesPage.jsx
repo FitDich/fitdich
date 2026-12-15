@@ -3,6 +3,14 @@ import ExerciseCard from "../components/ExerciseCard.jsx";
 import { getExercises } from "../services/exerciseApi.js";
 import "./ExercisesPage.css";
 
+/** @typedef {import("../../../types.js").Exercise} Exercise */
+
+/**
+ * Übungsbibliothek mit Filter nach Muskelgruppe.
+ * State: exercises, selectedMuscle, status. Abgeleitet: muscleGroups, filteredExercises.
+ * Filtern passiert nur im Browser – kein neuer Request.
+ * @returns {JSX.Element}
+ */
 export default function ExercisesPage() {
     const [exercises, setExercises] = useState([]);
     const [selectedMuscle, setSelectedMuscle] = useState("all");
@@ -11,6 +19,10 @@ export default function ExercisesPage() {
     useEffect(() => {
         const controller = new AbortController();
 
+        /**
+         * Lädt den Katalog beim ersten Rendern; ignoriert Fehler nach Abbruch (Seite verlassen).
+         * @returns {Promise<void>}
+         */
         async function loadExercises() {
             try {
                 const data = await getExercises(controller.signal);

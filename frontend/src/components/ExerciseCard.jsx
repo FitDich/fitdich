@@ -1,3 +1,10 @@
+/** @typedef {import("../../../types.js").ExerciseCardProps} ExerciseCardProps */
+
+/**
+ * Karte einer Übung in der Übungsbibliothek.
+ * @param {ExerciseCardProps} props
+ * @returns {JSX.Element}
+ */
 export default function ExerciseCard({ exercise }) {
     return (
         <article className="exercise-card">

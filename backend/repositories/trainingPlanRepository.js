@@ -1,5 +1,12 @@
 import { db } from "../database/database.js";
 import { transaction } from "../database/transaction.js";
+
+/** @typedef {import("../../types.js").Plan} Plan */
+/** @typedef {import("../../types.js").PlanSummary} PlanSummary */
+/**
+ * Liest alle gespeicherten Pläne in Kurzform, neueste zuerst.
+ * @returns {PlanSummary[]}
+ */
 export function listPlans() {
     return db
         .prepare(
@@ -7,6 +14,13 @@ export function listPlans() {
         )
         .all();
 }
+/**
+ * Liest einen kompletten Plan aus 3 Tabellen und setzt ihn wieder zusammen:
+ * training_plans → training_days → training_plan_exercises (JOIN exercises für Name/Gruppe).
+ * explanations_json wird mit JSON.parse wieder zum Array.
+ * @param {number} id  Plan-ID
+ * @returns {Omit<Plan, "metrics"> | null} Plan mit allen ids, ohne metrics; null, wenn nicht gefunden
+ */
 export function readPlan(id) {
     const row = db
         .prepare(
@@ -28,6 +42,13 @@ export function readPlan(id) {
     for (const day of days) day.exercises = entries.all(day.id);
     return { ...plan, days, explanations: JSON.parse(explanations_json) };
 }
+/**
+ * Speichert einen neuen Plan in einer Transaktion:
+ * 1 Zeile training_plans, je Tag 1 Zeile training_days, je Übung 1 Zeile training_plan_exercises.
+ * lastInsertRowid verkettet die Tabellen (plan_id, training_day_id).
+ * @param {Plan} plan  Plan ohne ids (aus createPlan)
+ * @returns {Omit<Plan, "metrics">} der gespeicherte Plan, frisch aus der DB gelesen (mit ids)
+ */
 export function insertPlan(plan) {
     const id = transaction(db, () => {
         const result = db
@@ -69,6 +90,13 @@ export function insertPlan(plan) {
     });
     return readPlan(id);
 }
+/**
+ * Ändert die Übungen gespeicherter Planeinträge (UPDATE ... SET exercise_id) in einer Transaktion.
+ * Prüft, dass jeder Eintrag zu diesem Plan gehört; sonst Fehler und ROLLBACK.
+ * @param {number} id  Plan-ID
+ * @param {Array<{id: number, exerciseId: number}>} entries  id = PlanEntry.id (DB-Zeile)
+ * @returns {Omit<Plan, "metrics">} der Plan nach der Änderung
+ */
 export function updateEntries(id, entries) {
     transaction(db, () => {
         const update = db.prepare(

@@ -2,6 +2,10 @@ import { useState } from "react";
 import TrainingPlanView from "./TrainingPlanView.jsx";
 import { savePlan } from "../services/trainingPlanApi.js";
 
+/** @typedef {import("../../../types.js").EditableTrainingPlanProps} EditableTrainingPlanProps */
+/** @typedef {import("../../../types.js").Exercise} Exercise */
+/** @typedef {import("../../../types.js").Weekday} Weekday */
+
 const LEVELS = {
     BEGINNER: "Anfänger",
     INTERMEDIATE: "Fortgeschritten",
@@ -13,11 +17,26 @@ const GOALS = {
     ENDURANCE: "Kraftausdauer",
 };
 
+/**
+ * Zeigt einen Plan mit Speichern-Button und Tauschfunktion.
+ * Besitzt den Plan NICHT selbst – Änderungen gehen über onChange an die Seite (State Hoisting).
+ * State: saving, message, error.
+ * @param {EditableTrainingPlanProps} props
+ * @returns {JSX.Element}
+ */
 export default function EditableTrainingPlan({ plan, onChange }) {
     const [saving, setSaving] = useState(false);
     const [message, setMessage] = useState("");
     const [error, setError] = useState("");
 
+    /**
+     * Tauscht eine Übung im Plan – nur im State, nichts wird gespeichert.
+     * Baut neue Objekte (Spread), damit React die Änderung erkennt; Sätze/Wdh./Pause bleiben erhalten.
+     * @param {Weekday}  weekday   z. B. 5
+     * @param {number}   position  z. B. 2
+     * @param {Exercise} next      gewählte Katalog-Übung, z. B. Rumänisches Kreuzheben (21)
+     * @returns {void}  ruft onChange({ ...plan, days }) auf
+     */
     function replace(weekday, position, next) {
         setMessage("");
         setError("");
@@ -38,6 +57,10 @@ export default function EditableTrainingPlan({ plan, onChange }) {
         onChange({ ...plan, days });
     }
 
+    /**
+     * Klick auf Speichern: savePlan (POST oder PUT), danach den gespeicherten Plan (mit ids) über onChange übernehmen.
+     * @returns {Promise<void>}
+     */
     async function save() {
         setSaving(true);
         setError("");

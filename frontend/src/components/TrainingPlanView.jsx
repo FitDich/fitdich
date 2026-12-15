@@ -1,4 +1,7 @@
 import ExerciseSwap from "./ExerciseSwap.jsx";
+
+/** @typedef {import("../../../types.js").TrainingPlanViewProps} TrainingPlanViewProps */
+/** @typedef {import("../../../types.js").TrainingDayCardProps} TrainingDayCardProps */
 const WEEKDAYS = [
     "Montag",
     "Dienstag",
@@ -17,10 +20,22 @@ const TEMPLATES = {
     LEGS: "Legs",
 };
 
+/**
+ * Formatiert einen Bereich für die Anzeige.
+ * @param {number} min
+ * @param {number} max
+ * @returns {string} "10–12" oder "90", wenn min === max
+ */
 function formatRange(min, max) {
     return min === max ? String(min) : `${min}–${max}`;
 }
 
+/**
+ * Karte eines Wochentags: Tabelle der Übungen oder „Ruhetag“. Nicht exportiert (nur in dieser Datei nutzbar).
+ * Gibt jedem ExerciseSwap einen Adapter: (next) => onReplace(day.weekday, exercise.position, next).
+ * @param {TrainingDayCardProps} props
+ * @returns {JSX.Element}
+ */
 function TrainingDayCard({ weekday, day, onReplace, disabled }) {
     if (!day) {
         return (
@@ -98,6 +113,12 @@ function TrainingDayCard({ weekday, day, onReplace, disabled }) {
     );
 }
 
+/**
+ * Anzeige eines Plans: Kennzahlen, 7 Wochentage (TrainingDayCard), Erklärungen.
+ * Ohne onReplace gibt es keine Tauschknöpfe.
+ * @param {TrainingPlanViewProps} props
+ * @returns {JSX.Element}
+ */
 export default function TrainingPlanView({
     plan,
     levelLabel,

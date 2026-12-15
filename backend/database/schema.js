@@ -1,3 +1,8 @@
+/**
+ * Legt alle 7 Tabellen an, falls sie noch nicht existieren (CREATE TABLE IF NOT EXISTS).
+ * Läuft bei jedem Serverstart aus database.js; beim zweiten Start passiert nichts mehr.
+ * @param {import("node:sqlite").DatabaseSync} db  offene SQLite-Verbindung
+ */
 export function createSchema(db) {
     db.exec(`
         CREATE TABLE IF NOT EXISTS exercises (

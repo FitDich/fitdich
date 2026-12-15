@@ -54,6 +54,11 @@ const challenges = [
         ],
     ],
 ];
+/**
+ * Fügt die 8 AMRAP-Übungen (IDs 35–42), die 4 Challenges und deren Übungsfolgen ein.
+ * Wiederholbar: ON CONFLICT ... DO NOTHING. Läuft in einer Transaktion.
+ * @param {import("node:sqlite").DatabaseSync} db
+ */
 export function seedChallenges(db) {
     transaction(db, () => {
         const insertExercise = db.prepare(

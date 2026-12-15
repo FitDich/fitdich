@@ -4,6 +4,9 @@ import { getPlans, getPlan } from "../services/trainingPlanApi.js";
 import EditableTrainingPlan from "../components/EditableTrainingPlan.jsx";
 import "./PlannerPage.css";
 
+/** @typedef {import("../../../types.js").Plan} Plan */
+/** @typedef {import("../../../types.js").PlanSummary} PlanSummary */
+
 const LEVELS = {
     BEGINNER: "Anfänger",
     INTERMEDIATE: "Fortgeschritten",
@@ -15,6 +18,11 @@ const GOALS = {
     ENDURANCE: "Kraftausdauer",
 };
 
+/**
+ * Liste der gespeicherten Pläne; ein Plan kann geöffnet und bearbeitet werden.
+ * State: plans, selected, loading, error.
+ * @returns {JSX.Element}
+ */
 export default function PlansPage() {
     const [plans, setPlans] = useState([]);
     const [selected, setSelected] = useState(null);
@@ -34,6 +42,11 @@ export default function PlansPage() {
         return () => controller.abort();
     }, []);
 
+    /**
+     * Klick auf „Plan öffnen“: lädt den kompletten Plan und setzt ihn als selected.
+     * @param {number} id
+     * @returns {Promise<void>}
+     */
     async function open(id) {
         setLoading(true);
         setError("");
